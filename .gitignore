@@ -41,3 +41,6 @@ desktop.ini
 # IDEs
 .vscode/
 .idea/
+
+# Raw data downloads
+data/*.csv

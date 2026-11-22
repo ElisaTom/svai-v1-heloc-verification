@@ -1,0 +1,307 @@
+{
+  "conditions": {
+    "max_delq_12m_derog_or_delq_le4": {
+      "rule": "MaxDelq2PublicRecLast12M <= 4",
+      "splits": {
+        "full_clean": {
+          "count": 2276,
+          "good_count": 628,
+          "bad_count": 1648,
+          "good_rate": 0.2759,
+          "bad_rate": 0.7241
+        },
+        "train": {
+          "count": 1611,
+          "good_count": 444,
+          "bad_count": 1167,
+          "good_rate": 0.2756,
+          "bad_rate": 0.7244
+        },
+        "val": {
+          "count": 342,
+          "good_count": 91,
+          "bad_count": 251,
+          "good_rate": 0.2661,
+          "bad_rate": 0.7339
+        },
+        "test": {
+          "count": 323,
+          "good_count": 93,
+          "bad_count": 230,
+          "good_rate": 0.2879,
+          "bad_rate": 0.7121
+        }
+      }
+    },
+    "max_delq_12m_severe_le2": {
+      "rule": "MaxDelq2PublicRecLast12M <= 2",
+      "splits": {
+        "full_clean": {
+          "count": 440,
+          "good_count": 126,
+          "bad_count": 314,
+          "good_rate": 0.2864,
+          "bad_rate": 0.7136
+        },
+        "train": {
+          "count": 298,
+          "good_count": 83,
+          "bad_count": 215,
+          "good_rate": 0.2785,
+          "bad_rate": 0.7215
+        },
+        "val": {
+          "count": 68,
+          "good_count": 18,
+          "bad_count": 50,
+          "good_rate": 0.2647,
+          "bad_rate": 0.7353
+        },
+        "test": {
+          "count": 74,
+          "good_count": 25,
+          "bad_count": 49,
+          "good_rate": 0.3378,
+          "bad_rate": 0.6622
+        }
+      }
+    },
+    "max_delq_12m_derogatory_eq0": {
+      "rule": "MaxDelq2PublicRecLast12M == 0",
+      "splits": {
+        "full_clean": {
+          "count": 334,
+          "good_count": 91,
+          "bad_count": 243,
+          "good_rate": 0.2725,
+          "bad_rate": 0.7275
+        },
+        "train": {
+          "count": 228,
+          "good_count": 65,
+          "bad_count": 163,
+          "good_rate": 0.2851,
+          "bad_rate": 0.7149
+        },
+        "val": {
+          "count": 54,
+          "good_count": 13,
+          "bad_count": 41,
+          "good_rate": 0.2407,
+          "bad_rate": 0.7593
+        },
+        "test": {
+          "count": 52,
+          "good_count": 13,
+          "bad_count": 39,
+          "good_rate": 0.25,
+          "bad_rate": 0.75
+        }
+      }
+    },
+    "trades_90d_ever_ge1": {
+      "rule": "NumTrades90Ever2DerogPubRec >= 1",
+      "splits": {
+        "full_clean": {
+          "count": 2226,
+          "good_count": 713,
+          "bad_count": 1513,
+          "good_rate": 0.3203,
+          "bad_rate": 0.6797
+        },
+        "train": {
+          "count": 1573,
+          "good_count": 504,
+          "bad_count": 1069,
+          "good_rate": 0.3204,
+          "bad_rate": 0.6796
+        },
+        "val": {
+          "count": 324,
+          "good_count": 95,
+          "bad_count": 229,
+          "good_rate": 0.2932,
+          "bad_rate": 0.7068
+        },
+        "test": {
+          "count": 329,
+          "good_count": 114,
+          "bad_count": 215,
+          "good_rate": 0.3465,
+          "bad_rate": 0.6535
+        }
+      }
+    },
+    "trades_90d_ever_ge3": {
+      "rule": "NumTrades90Ever2DerogPubRec >= 3",
+      "splits": {
+        "full_clean": {
+          "count": 305,
+          "good_count": 88,
+          "bad_count": 217,
+          "good_rate": 0.2885,
+          "bad_rate": 0.7115
+        },
+        "train": {
+          "count": 210,
+          "good_count": 58,
+          "bad_count": 152,
+          "good_rate": 0.2762,
+          "bad_rate": 0.7238
+        },
+        "val": {
+          "count": 51,
+          "good_count": 17,
+          "bad_count": 34,
+          "good_rate": 0.3333,
+          "bad_rate": 0.6667
+        },
+        "test": {
+          "count": 44,
+          "good_count": 13,
+          "bad_count": 31,
+          "good_rate": 0.2955,
+          "bad_rate": 0.7045
+        }
+      }
+    },
+    "pct_never_delq_le50": {
+      "rule": "PercentTradesNeverDelq <= 50",
+      "splits": {
+        "full_clean": {
+          "count": 166,
+          "good_count": 26,
+          "bad_count": 140,
+          "good_rate": 0.1566,
+          "bad_rate": 0.8434
+        },
+        "train": {
+          "count": 117,
+          "good_count": 17,
+          "bad_count": 100,
+          "good_rate": 0.1453,
+          "bad_rate": 0.8547
+        },
+        "val": {
+          "count": 27,
+          "good_count": 4,
+          "bad_count": 23,
+          "good_rate": 0.1481,
+          "bad_rate": 0.8519
+        },
+        "test": {
+          "count": 22,
+          "good_count": 5,
+          "bad_count": 17,
+          "good_rate": 0.2273,
+          "bad_rate": 0.7727
+        }
+      }
+    },
+    "p3_core_high_risk_pool": {
+      "rule": "ExternalRiskEstimate <= 55 & PercentTradesNeverDelq <= 75 & MaxDelq2PublicRecLast12M <= 4 & NetFractionRevolvingBurden >= 60",
+      "splits": {
+        "full_clean": {
+          "count": 68,
+          "good_count": 9,
+          "bad_count": 59,
+          "good_rate": 0.1324,
+          "bad_rate": 0.8676
+        },
+        "train": {
+          "count": 52,
+          "good_count": 7,
+          "bad_count": 45,
+          "good_rate": 0.1346,
+          "bad_rate": 0.8654
+        },
+        "val": {
+          "count": 6,
+          "good_count": 0,
+          "bad_count": 6,
+          "good_rate": 0.0,
+          "bad_rate": 1.0
+        },
+        "test": {
+          "count": 10,
+          "good_count": 2,
+          "bad_count": 8,
+          "good_rate": 0.2,
+          "bad_rate": 0.8
+        }
+      }
+    }
+  },
+  "p3_core_train_good_examples": [
+    {
+      "train_idx": 2007,
+      "ExternalRiskEstimate": 34.0,
+      "PercentTradesNeverDelq": 33.0,
+      "MaxDelq2PublicRecLast12M": 0.0,
+      "NetFractionRevolvingBurden": 100.0,
+      "MSinceMostRecentDelq": 1.0,
+      "NumTrades60Ever2DerogPubRec": 8.0,
+      "NumTrades90Ever2DerogPubRec": 7.0
+    },
+    {
+      "train_idx": 2065,
+      "ExternalRiskEstimate": 54.0,
+      "PercentTradesNeverDelq": 50.0,
+      "MaxDelq2PublicRecLast12M": 3.0,
+      "NetFractionRevolvingBurden": 81.0,
+      "MSinceMostRecentDelq": 3.0,
+      "NumTrades60Ever2DerogPubRec": 1.0,
+      "NumTrades90Ever2DerogPubRec": 0.0
+    },
+    {
+      "train_idx": 3594,
+      "ExternalRiskEstimate": 47.0,
+      "PercentTradesNeverDelq": 71.0,
+      "MaxDelq2PublicRecLast12M": 1.0,
+      "NetFractionRevolvingBurden": 91.0,
+      "MSinceMostRecentDelq": 6.0,
+      "NumTrades60Ever2DerogPubRec": 2.0,
+      "NumTrades90Ever2DerogPubRec": 2.0
+    },
+    {
+      "train_idx": 3964,
+      "ExternalRiskEstimate": 48.0,
+      "PercentTradesNeverDelq": 38.0,
+      "MaxDelq2PublicRecLast12M": 0.0,
+      "NetFractionRevolvingBurden": 77.0,
+      "MSinceMostRecentDelq": 1.0,
+      "NumTrades60Ever2DerogPubRec": 10.0,
+      "NumTrades90Ever2DerogPubRec": 10.0
+    },
+    {
+      "train_idx": 4337,
+      "ExternalRiskEstimate": 43.0,
+      "PercentTradesNeverDelq": 55.0,
+      "MaxDelq2PublicRecLast12M": 3.0,
+      "NetFractionRevolvingBurden": 94.0,
+      "MSinceMostRecentDelq": 3.0,
+      "NumTrades60Ever2DerogPubRec": 5.0,
+      "NumTrades90Ever2DerogPubRec": 3.0
+    },
+    {
+      "train_idx": 5162,
+      "ExternalRiskEstimate": 54.0,
+      "PercentTradesNeverDelq": 59.0,
+      "MaxDelq2PublicRecLast12M": 0.0,
+      "NetFractionRevolvingBurden": 99.0,
+      "MSinceMostRecentDelq": 1.0,
+      "NumTrades60Ever2DerogPubRec": 8.0,
+      "NumTrades90Ever2DerogPubRec": 5.0
+    },
+    {
+      "train_idx": 5630,
+      "ExternalRiskEstimate": 43.0,
+      "PercentTradesNeverDelq": 75.0,
+      "MaxDelq2PublicRecLast12M": 4.0,
+      "NetFractionRevolvingBurden": 100.0,
+      "MSinceMostRecentDelq": 1.0,
+      "NumTrades60Ever2DerogPubRec": 1.0,
+      "NumTrades90Ever2DerogPubRec": 1.0
+    }
+  ]
+}

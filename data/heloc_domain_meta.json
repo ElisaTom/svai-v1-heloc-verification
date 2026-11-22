@@ -1,0 +1,504 @@
+{
+  "dataset": "FICO HELOC v1",
+  "num_features": 23,
+  "target_mapping": {
+    "Good": 1,
+    "Bad": 0
+  },
+  "feature_names": [
+    "ExternalRiskEstimate",
+    "MSinceOldestTradeOpen",
+    "MSinceMostRecentTradeOpen",
+    "AverageMInFile",
+    "NumSatisfactoryTrades",
+    "NumTrades60Ever2DerogPubRec",
+    "NumTrades90Ever2DerogPubRec",
+    "PercentTradesNeverDelq",
+    "MSinceMostRecentDelq",
+    "MaxDelq2PublicRecLast12M",
+    "MaxDelqEver",
+    "NumTotalTrades",
+    "NumTradesOpeninLast12M",
+    "PercentInstallTrades",
+    "MSinceMostRecentInqexcl7days",
+    "NumInqLast6M",
+    "NumInqLast6Mexcl7days",
+    "NetFractionRevolvingBurden",
+    "NetFractionInstallBurden",
+    "NumRevolvingTradesWBalance",
+    "NumInstallTradesWBalance",
+    "NumBank2NatlTradesWHighUtilization",
+    "PercentTradesWBalance"
+  ],
+  "feature_indices": {
+    "ExternalRiskEstimate": 0,
+    "MSinceOldestTradeOpen": 1,
+    "MSinceMostRecentTradeOpen": 2,
+    "AverageMInFile": 3,
+    "NumSatisfactoryTrades": 4,
+    "NumTrades60Ever2DerogPubRec": 5,
+    "NumTrades90Ever2DerogPubRec": 6,
+    "PercentTradesNeverDelq": 7,
+    "MSinceMostRecentDelq": 8,
+    "MaxDelq2PublicRecLast12M": 9,
+    "MaxDelqEver": 10,
+    "NumTotalTrades": 11,
+    "NumTradesOpeninLast12M": 12,
+    "PercentInstallTrades": 13,
+    "MSinceMostRecentInqexcl7days": 14,
+    "NumInqLast6M": 15,
+    "NumInqLast6Mexcl7days": 16,
+    "NetFractionRevolvingBurden": 17,
+    "NetFractionInstallBurden": 18,
+    "NumRevolvingTradesWBalance": 19,
+    "NumInstallTradesWBalance": 20,
+    "NumBank2NatlTradesWHighUtilization": 21,
+    "PercentTradesWBalance": 22
+  },
+  "semantic_groups": {
+    "risk_score": [
+      "ExternalRiskEstimate"
+    ],
+    "credit_age_and_trades": [
+      "MSinceOldestTradeOpen",
+      "MSinceMostRecentTradeOpen",
+      "AverageMInFile",
+      "NumSatisfactoryTrades",
+      "NumTotalTrades"
+    ],
+    "delinquency": [
+      "NumTrades60Ever2DerogPubRec",
+      "NumTrades90Ever2DerogPubRec",
+      "PercentTradesNeverDelq",
+      "MSinceMostRecentDelq",
+      "MaxDelq2PublicRecLast12M",
+      "MaxDelqEver"
+    ],
+    "inquiries": [
+      "NumTradesOpeninLast12M",
+      "MSinceMostRecentInqexcl7days",
+      "NumInqLast6M",
+      "NumInqLast6Mexcl7days"
+    ],
+    "utilization_and_balances": [
+      "PercentInstallTrades",
+      "NetFractionRevolvingBurden",
+      "NetFractionInstallBurden",
+      "NumRevolvingTradesWBalance",
+      "NumInstallTradesWBalance",
+      "NumBank2NatlTradesWHighUtilization",
+      "PercentTradesWBalance"
+    ]
+  },
+  "mutability_groups": {
+    "consolidated_macro_score": [
+      "ExternalRiskEstimate"
+    ],
+    "monotonic_aging": [
+      "MSinceOldestTradeOpen",
+      "MSinceMostRecentTradeOpen",
+      "AverageMInFile",
+      "MSinceMostRecentDelq",
+      "MSinceMostRecentInqexcl7days"
+    ],
+    "historical_slow": [
+      "NumSatisfactoryTrades",
+      "NumTotalTrades",
+      "NumTradesOpeninLast12M"
+    ],
+    "historical_immutable": [
+      "NumTrades60Ever2DerogPubRec",
+      "NumTrades90Ever2DerogPubRec",
+      "PercentTradesNeverDelq",
+      "MaxDelq2PublicRecLast12M",
+      "MaxDelqEver"
+    ],
+    "short_term_mutable": [
+      "PercentInstallTrades",
+      "NumInqLast6M",
+      "NumInqLast6Mexcl7days",
+      "NetFractionRevolvingBurden",
+      "NetFractionInstallBurden",
+      "NumRevolvingTradesWBalance",
+      "NumInstallTradesWBalance",
+      "NumBank2NatlTradesWHighUtilization",
+      "PercentTradesWBalance"
+    ]
+  },
+  "mutable_indices_p2": [
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "utilization_indices": [
+    13,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "delinquency_indices": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "features": {
+    "ExternalRiskEstimate": {
+      "index": 0,
+      "group": "risk_score",
+      "description": "Consolidated credit bureau risk score (higher indicates lower risk)",
+      "unit": "score_points",
+      "mutability": "consolidated_macro_score",
+      "raw_range": [
+        33,
+        94
+      ],
+      "special_codes": [
+        -9
+      ],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 credit score point"
+    },
+    "MSinceOldestTradeOpen": {
+      "index": 1,
+      "group": "credit_age_and_trades",
+      "description": "Months since oldest trade account opened",
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "raw_range": [
+        2,
+        803
+      ],
+      "special_codes": [
+        -8
+      ],
+      "delta_raw_unit": 12.0,
+      "step_rationale": "12 months (1 year of credit history)"
+    },
+    "MSinceMostRecentTradeOpen": {
+      "index": 2,
+      "group": "credit_age_and_trades",
+      "description": "Months since most recent trade account opened",
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "raw_range": [
+        0,
+        383
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 3.0,
+      "step_rationale": "3 months (1 quarter)"
+    },
+    "AverageMInFile": {
+      "index": 3,
+      "group": "credit_age_and_trades",
+      "description": "Average months in file across all trade accounts",
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "raw_range": [
+        4,
+        383
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 6.0,
+      "step_rationale": "6 months (half-year average account age)"
+    },
+    "NumSatisfactoryTrades": {
+      "index": 4,
+      "group": "credit_age_and_trades",
+      "description": "Number of satisfactory trade accounts",
+      "unit": "count",
+      "mutability": "historical_slow",
+      "raw_range": [
+        0,
+        79
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 satisfactory trade account"
+    },
+    "NumTrades60Ever2DerogPubRec": {
+      "index": 5,
+      "group": "delinquency",
+      "description": "Number of trades 60+ days past due or derogatory public record",
+      "unit": "count",
+      "mutability": "historical_immutable",
+      "raw_range": [
+        0,
+        19
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 trade 60+ days past due"
+    },
+    "NumTrades90Ever2DerogPubRec": {
+      "index": 6,
+      "group": "delinquency",
+      "description": "Number of trades 90+ days past due",
+      "unit": "count",
+      "mutability": "historical_immutable",
+      "raw_range": [
+        0,
+        19
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 trade 90+ days past due"
+    },
+    "PercentTradesNeverDelq": {
+      "index": 7,
+      "group": "delinquency",
+      "description": "Percentage of trades never delinquent",
+      "unit": "percentage",
+      "mutability": "historical_immutable",
+      "raw_range": [
+        0,
+        100
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 2.0,
+      "step_rationale": "2 percentage points of non-delinquent trades"
+    },
+    "MSinceMostRecentDelq": {
+      "index": 8,
+      "group": "delinquency",
+      "description": "Months since most recent delinquency (-7 means never delinquent)",
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "raw_range": [
+        0,
+        83
+      ],
+      "special_codes": [
+        -7,
+        -8
+      ],
+      "delta_raw_unit": 3.0,
+      "step_rationale": "3 months since most recent delinquency"
+    },
+    "MaxDelq2PublicRecLast12M": {
+      "index": 9,
+      "group": "delinquency",
+      "description": "Maximum delinquency in last 12 months (0=derogatory, 1=120+d, 2=90d, 3=60d, 4=30d, 5=unknown, 6=current with older delq, 7=never delinquent; 9=special other mapped to 7)",
+      "unit": "ordinal_code",
+      "mutability": "historical_immutable",
+      "raw_range": [
+        0,
+        7
+      ],
+      "special_codes": [
+        9
+      ],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 ordinal delinquency rating step"
+    },
+    "MaxDelqEver": {
+      "index": 10,
+      "group": "delinquency",
+      "description": "Maximum delinquency ever recorded (2=derogatory, 3=120+d, 4=90d, 5=60d, 6=30d, 7=unknown, 8=never delinquent)",
+      "unit": "ordinal_code",
+      "mutability": "historical_immutable",
+      "raw_range": [
+        2,
+        8
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 ordinal delinquency rating step"
+    },
+    "NumTotalTrades": {
+      "index": 11,
+      "group": "credit_age_and_trades",
+      "description": "Total number of credit trades",
+      "unit": "count",
+      "mutability": "historical_slow",
+      "raw_range": [
+        0,
+        104
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 total trade account"
+    },
+    "NumTradesOpeninLast12M": {
+      "index": 12,
+      "group": "inquiries",
+      "description": "Number of trades opened in last 12 months",
+      "unit": "count",
+      "mutability": "historical_slow",
+      "raw_range": [
+        0,
+        19
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 trade opened in last 12 months"
+    },
+    "PercentInstallTrades": {
+      "index": 13,
+      "group": "utilization_and_balances",
+      "description": "Percentage of installment trades",
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        100
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 2.0,
+      "step_rationale": "2 percentage points of installment trades"
+    },
+    "MSinceMostRecentInqexcl7days": {
+      "index": 14,
+      "group": "inquiries",
+      "description": "Months since most recent inquiry excluding last 7 days (-8 means no usable inquiries; -7 means inquiry within last 7 days)",
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "raw_range": [
+        0,
+        24
+      ],
+      "special_codes": [
+        -7,
+        -8
+      ],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 month since most recent inquiry"
+    },
+    "NumInqLast6M": {
+      "index": 15,
+      "group": "inquiries",
+      "description": "Number of inquiries in last 6 months",
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        66
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 credit inquiry in last 6 months"
+    },
+    "NumInqLast6Mexcl7days": {
+      "index": 16,
+      "group": "inquiries",
+      "description": "Number of inquiries in last 6 months excluding last 7 days",
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        66
+      ],
+      "special_codes": [],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 credit inquiry in last 6 months excl. 7 days"
+    },
+    "NetFractionRevolvingBurden": {
+      "index": 17,
+      "group": "utilization_and_balances",
+      "description": "Revolving balance divided by revolving credit limit percentage",
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        232
+      ],
+      "special_codes": [
+        -8
+      ],
+      "delta_raw_unit": 3.0,
+      "step_rationale": "3 percentage points of revolving utilization"
+    },
+    "NetFractionInstallBurden": {
+      "index": 18,
+      "group": "utilization_and_balances",
+      "description": "Installment balance divided by original loan amount percentage",
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        471
+      ],
+      "special_codes": [
+        -8
+      ],
+      "delta_raw_unit": 5.0,
+      "step_rationale": "5 percentage points of installment utilization"
+    },
+    "NumRevolvingTradesWBalance": {
+      "index": 19,
+      "group": "utilization_and_balances",
+      "description": "Number of revolving trades with active balance",
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        32
+      ],
+      "special_codes": [
+        -8
+      ],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 revolving trade with active balance"
+    },
+    "NumInstallTradesWBalance": {
+      "index": 20,
+      "group": "utilization_and_balances",
+      "description": "Number of installment trades with active balance",
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        23
+      ],
+      "special_codes": [
+        -8
+      ],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 installment trade with active balance"
+    },
+    "NumBank2NatlTradesWHighUtilization": {
+      "index": 21,
+      "group": "utilization_and_balances",
+      "description": "Number of bankcard or national trades with high utilization",
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        18
+      ],
+      "special_codes": [
+        -8
+      ],
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 high-utilization bankcard/national trade"
+    },
+    "PercentTradesWBalance": {
+      "index": 22,
+      "group": "utilization_and_balances",
+      "description": "Percentage of trades with active balance",
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0,
+        100
+      ],
+      "special_codes": [
+        -8
+      ],
+      "delta_raw_unit": 2.0,
+      "step_rationale": "2 percentage points of trades with active balance"
+    }
+  }
+}
