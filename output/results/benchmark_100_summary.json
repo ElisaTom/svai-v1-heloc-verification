@@ -1,0 +1,327 @@
+{
+  "metadata": {
+    "seed": 0,
+    "total_instances": 100,
+    "selection_strategy": "consensus_stratified_quartiles",
+    "test_accuracy_shallow": 0.7202702760696411,
+    "test_accuracy_deep": 0.7135134935379028,
+    "concordant_both_correct_rate": 0.704054057598114,
+    "pairwise_test_agreement": 0.9743243455886841,
+    "candidate_pool_sizes": {
+      "good_correct": 479,
+      "bad_correct": 563,
+      "false_positives": 185,
+      "false_negatives": 215
+    },
+    "quartile_thresholds": {
+      "good_correct_near_q25": 0.7308778762817383,
+      "good_correct_far_q75": 1.7452032566070557,
+      "bad_correct_near_q25": 0.7454807758331299,
+      "bad_correct_far_q75": 1.7620453834533691,
+      "fp_near_q75": -0.4022613763809204,
+      "fp_far_q25": -1.1961567401885986,
+      "fn_near_q75": -0.4170471429824829,
+      "fn_far_q25": -1.3345468044281006
+    }
+  },
+  "strata_counts": {
+    "good_correct_near": 20,
+    "good_correct_far": 20,
+    "bad_correct_near": 20,
+    "bad_correct_far": 20,
+    "fp_near": 5,
+    "fp_far": 5,
+    "fn_near": 5,
+    "fn_far": 5
+  },
+  "strata_summary": {
+    "good_correct_near": {
+      "count": 20,
+      "stratum_group": "good_correct",
+      "boundary_distance": "near",
+      "y_true": 1,
+      "y_pred": 1,
+      "margin_shallow": {
+        "min": 0.03757449984550476,
+        "mean": 0.43649959079921247,
+        "median": 0.48910829424858093,
+        "max": 0.731939435005188,
+        "std": 0.21173171000024094
+      },
+      "margin_deep": {
+        "min": 0.03536021709442139,
+        "mean": 0.4751463919878006,
+        "median": 0.47083190083503723,
+        "max": 0.7464504241943359,
+        "std": 0.2191472991028676
+      },
+      "margin_mean": {
+        "min": 0.036467358469963074,
+        "mean": 0.45582299008965493,
+        "median": 0.47996532917022705,
+        "max": 0.7234086394309998,
+        "std": 0.21072096481821262
+      },
+      "financial_profiles_mean": {
+        "ExternalRiskEstimate": 77.25,
+        "NetFractionRevolvingBurden": 20.7,
+        "PercentTradesNeverDelq": 96.1,
+        "NumSatisfactoryTrades": 21.25,
+        "MSinceMostRecentInqexcl7days": 2.65,
+        "NumTotalTrades": 21.4
+      }
+    },
+    "good_correct_far": {
+      "count": 20,
+      "stratum_group": "good_correct",
+      "boundary_distance": "far",
+      "y_true": 1,
+      "y_pred": 1,
+      "margin_shallow": {
+        "min": 1.8136178255081177,
+        "mean": 2.4838215529918672,
+        "median": 2.6236488819122314,
+        "max": 3.022665023803711,
+        "std": 0.35480069177591467
+      },
+      "margin_deep": {
+        "min": 1.8732317686080933,
+        "mean": 2.3289674639701845,
+        "median": 2.407458782196045,
+        "max": 2.596022844314575,
+        "std": 0.25492869802926393
+      },
+      "margin_mean": {
+        "min": 1.8434247970581055,
+        "mean": 2.406394511461258,
+        "median": 2.512868285179138,
+        "max": 2.8093438148498535,
+        "std": 0.30350981379665826
+      },
+      "financial_profiles_mean": {
+        "ExternalRiskEstimate": 85.05,
+        "NetFractionRevolvingBurden": 11.45,
+        "PercentTradesNeverDelq": 99.25,
+        "NumSatisfactoryTrades": 24.2,
+        "MSinceMostRecentInqexcl7days": 19.9,
+        "NumTotalTrades": 26.2
+      }
+    },
+    "bad_correct_near": {
+      "count": 20,
+      "stratum_group": "bad_correct",
+      "boundary_distance": "near",
+      "y_true": 0,
+      "y_pred": 0,
+      "margin_shallow": {
+        "min": 0.04199950769543648,
+        "mean": 0.4185572339221835,
+        "median": 0.453199565410614,
+        "max": 0.758163571357727,
+        "std": 0.23602871493979236
+      },
+      "margin_deep": {
+        "min": 0.010772034525871277,
+        "mean": 0.3723252944648266,
+        "median": 0.36869649589061737,
+        "max": 0.7865716814994812,
+        "std": 0.23507762407151928
+      },
+      "margin_mean": {
+        "min": 0.041417405009269714,
+        "mean": 0.3954412668943405,
+        "median": 0.4109480381011963,
+        "max": 0.7452078461647034,
+        "std": 0.22999896936051484
+      },
+      "financial_profiles_mean": {
+        "ExternalRiskEstimate": 70.95,
+        "NetFractionRevolvingBurden": 42.95,
+        "PercentTradesNeverDelq": 91.6,
+        "NumSatisfactoryTrades": 16.55,
+        "MSinceMostRecentInqexcl7days": 3.8,
+        "NumTotalTrades": 18.8
+      }
+    },
+    "bad_correct_far": {
+      "count": 20,
+      "stratum_group": "bad_correct",
+      "boundary_distance": "far",
+      "y_true": 0,
+      "y_pred": 0,
+      "margin_shallow": {
+        "min": 1.8145407438278198,
+        "mean": 2.110523355007172,
+        "median": 2.1370999813079834,
+        "max": 2.571599006652832,
+        "std": 0.22418370183398728
+      },
+      "margin_deep": {
+        "min": 1.7194180488586426,
+        "mean": 1.9492019176483155,
+        "median": 1.9512279629707336,
+        "max": 2.209751844406128,
+        "std": 0.15029593187118206
+      },
+      "margin_mean": {
+        "min": 1.7970924377441406,
+        "mean": 2.0298626244068148,
+        "median": 2.0367634296417236,
+        "max": 2.3767757415771484,
+        "std": 0.18206202158491666
+      },
+      "financial_profiles_mean": {
+        "ExternalRiskEstimate": 60.75,
+        "NetFractionRevolvingBurden": 74.3,
+        "PercentTradesNeverDelq": 81.95,
+        "NumSatisfactoryTrades": 13.75,
+        "MSinceMostRecentInqexcl7days": 0.4,
+        "NumTotalTrades": 14.3
+      }
+    },
+    "fp_near": {
+      "count": 5,
+      "stratum_group": "false_positive",
+      "boundary_distance": "near",
+      "y_true": 0,
+      "y_pred": 1,
+      "margin_shallow": {
+        "min": -0.34137237071990967,
+        "mean": -0.23616357147693634,
+        "median": -0.2688755989074707,
+        "max": -0.056105390191078186,
+        "std": 0.11715861501614253
+      },
+      "margin_deep": {
+        "min": -0.47948312759399414,
+        "mean": -0.3086669921875,
+        "median": -0.33775413036346436,
+        "max": -0.13109029829502106,
+        "std": 0.129921447286033
+      },
+      "margin_mean": {
+        "min": -0.3741793632507324,
+        "mean": -0.2724152833223343,
+        "median": -0.33846914768218994,
+        "max": -0.09359784424304962,
+        "std": 0.11657209993941794
+      },
+      "financial_profiles_mean": {
+        "ExternalRiskEstimate": 76.2,
+        "NetFractionRevolvingBurden": 16.2,
+        "PercentTradesNeverDelq": 93.2,
+        "NumSatisfactoryTrades": 21.6,
+        "MSinceMostRecentInqexcl7days": 0.4,
+        "NumTotalTrades": 21.6
+      }
+    },
+    "fp_far": {
+      "count": 5,
+      "stratum_group": "false_positive",
+      "boundary_distance": "far",
+      "y_true": 0,
+      "y_pred": 1,
+      "margin_shallow": {
+        "min": -2.097700595855713,
+        "mean": -1.5359449148178101,
+        "median": -1.394523024559021,
+        "max": -1.184126853942871,
+        "std": 0.3594185625526045
+      },
+      "margin_deep": {
+        "min": -1.933224081993103,
+        "mean": -1.4873517036437989,
+        "median": -1.4600915908813477,
+        "max": -1.220799446105957,
+        "std": 0.2699630626113472
+      },
+      "margin_mean": {
+        "min": -2.0154623985290527,
+        "mean": -1.5116483449935914,
+        "median": -1.427307367324829,
+        "max": -1.202463150024414,
+        "std": 0.31227752376246865
+      },
+      "financial_profiles_mean": {
+        "ExternalRiskEstimate": 81.8,
+        "NetFractionRevolvingBurden": 8.6,
+        "PercentTradesNeverDelq": 98.4,
+        "NumSatisfactoryTrades": 23.6,
+        "MSinceMostRecentInqexcl7days": 5.6,
+        "NumTotalTrades": 25.2
+      }
+    },
+    "fn_near": {
+      "count": 5,
+      "stratum_group": "false_negative",
+      "boundary_distance": "near",
+      "y_true": 1,
+      "y_pred": 0,
+      "margin_shallow": {
+        "min": -0.3184257745742798,
+        "mean": -0.25173873007297515,
+        "median": -0.24296638369560242,
+        "max": -0.15911662578582764,
+        "std": 0.06707505470345937
+      },
+      "margin_deep": {
+        "min": -0.2574104070663452,
+        "mean": -0.19379256963729857,
+        "median": -0.2246217280626297,
+        "max": -0.09933677315711975,
+        "std": 0.06717193506012378
+      },
+      "margin_mean": {
+        "min": -0.2879180908203125,
+        "mean": -0.22276564836502075,
+        "median": -0.2410992681980133,
+        "max": -0.1292266994714737,
+        "std": 0.06509008719083818
+      },
+      "financial_profiles_mean": {
+        "ExternalRiskEstimate": 73.0,
+        "NetFractionRevolvingBurden": 27.8,
+        "PercentTradesNeverDelq": 95.8,
+        "NumSatisfactoryTrades": 26.4,
+        "MSinceMostRecentInqexcl7days": 2.8,
+        "NumTotalTrades": 29.8
+      }
+    },
+    "fn_far": {
+      "count": 5,
+      "stratum_group": "false_negative",
+      "boundary_distance": "far",
+      "y_true": 1,
+      "y_pred": 0,
+      "margin_shallow": {
+        "min": -2.8110568523406982,
+        "mean": -2.159929943084717,
+        "median": -1.9816927909851074,
+        "max": -1.6168432235717773,
+        "std": 0.48069009696229104
+      },
+      "margin_deep": {
+        "min": -2.2525665760040283,
+        "mean": -1.9568652153015136,
+        "median": -1.9175772666931152,
+        "max": -1.6710339784622192,
+        "std": 0.22046668037633427
+      },
+      "margin_mean": {
+        "min": -2.5318117141723633,
+        "mean": -2.058397579193115,
+        "median": -1.9496350288391113,
+        "max": -1.6439385414123535,
+        "std": 0.3496951969260416
+      },
+      "financial_profiles_mean": {
+        "ExternalRiskEstimate": 62.8,
+        "NetFractionRevolvingBurden": 78.8,
+        "PercentTradesNeverDelq": 95.2,
+        "NumSatisfactoryTrades": 13.2,
+        "MSinceMostRecentInqexcl7days": 0.2,
+        "NumTotalTrades": 13.4
+      }
+    }
+  }
+}
