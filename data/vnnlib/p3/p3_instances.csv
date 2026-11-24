@@ -1,0 +1,6 @@
+models/mlp_shallow.onnx,data/vnnlib/p3/p3a_high_risk_iqr.vnnlib,120
+models/mlp_deep.onnx,data/vnnlib/p3/p3a_high_risk_iqr.vnnlib,120
+models/mlp_shallow.onnx,data/vnnlib/p3/p3b_high_risk_q10_q90.vnnlib,120
+models/mlp_deep.onnx,data/vnnlib/p3/p3b_high_risk_q10_q90.vnnlib,120
+models/mlp_shallow.onnx,data/vnnlib/p3/p3c_high_risk_unconstrained.vnnlib,120
+models/mlp_deep.onnx,data/vnnlib/p3/p3c_high_risk_unconstrained.vnnlib,120

@@ -1,0 +1,1325 @@
+{
+  "benchmark_reference_policy": "predicted_class_concordant_margin",
+  "physical_equivalents": {
+    "ExternalRiskEstimate": {
+      "index": 0,
+      "unit": "score_points",
+      "mutability": "consolidated_macro_score",
+      "raw_range": [
+        33.0,
+        94.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 0.61,
+        "0.02": 1.22,
+        "0.05": 3.05,
+        "0.1": 6.1
+      }
+    },
+    "PercentTradesNeverDelq": {
+      "index": 7,
+      "unit": "percentage",
+      "mutability": "historical_immutable",
+      "raw_range": [
+        0.0,
+        100.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 1.0,
+        "0.02": 2.0,
+        "0.05": 5.0,
+        "0.1": 10.0
+      }
+    },
+    "MaxDelq2PublicRecLast12M": {
+      "index": 9,
+      "unit": "ordinal_code",
+      "mutability": "historical_immutable",
+      "raw_range": [
+        0.0,
+        7.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 0.07,
+        "0.02": 0.14,
+        "0.05": 0.35,
+        "0.1": 0.7
+      }
+    },
+    "PercentInstallTrades": {
+      "index": 13,
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        100.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 1.0,
+        "0.02": 2.0,
+        "0.05": 5.0,
+        "0.1": 10.0
+      }
+    },
+    "NumInqLast6M": {
+      "index": 15,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        29.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 0.29,
+        "0.02": 0.58,
+        "0.05": 1.45,
+        "0.1": 2.9
+      }
+    },
+    "NumInqLast6Mexcl7days": {
+      "index": 16,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        29.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 0.29,
+        "0.02": 0.58,
+        "0.05": 1.45,
+        "0.1": 2.9
+      }
+    },
+    "NetFractionRevolvingBurden": {
+      "index": 17,
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        131.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 1.31,
+        "0.02": 2.62,
+        "0.05": 6.55,
+        "0.1": 13.1
+      }
+    },
+    "NetFractionInstallBurden": {
+      "index": 18,
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        471.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 4.71,
+        "0.02": 9.42,
+        "0.05": 23.55,
+        "0.1": 47.1
+      }
+    },
+    "NumRevolvingTradesWBalance": {
+      "index": 19,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        32.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 0.32,
+        "0.02": 0.64,
+        "0.05": 1.6,
+        "0.1": 3.2
+      }
+    },
+    "NumInstallTradesWBalance": {
+      "index": 20,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        23.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 0.23,
+        "0.02": 0.46,
+        "0.05": 1.15,
+        "0.1": 2.3
+      }
+    },
+    "NumBank2NatlTradesWHighUtilization": {
+      "index": 21,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        18.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 0.18,
+        "0.02": 0.36,
+        "0.05": 0.9,
+        "0.1": 1.8
+      }
+    },
+    "PercentTradesWBalance": {
+      "index": 22,
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "raw_range": [
+        0.0,
+        100.0
+      ],
+      "delta_raw_per_eps": {
+        "0.01": 1.0,
+        "0.02": 2.0,
+        "0.05": 5.0,
+        "0.1": 10.0
+      }
+    }
+  },
+  "per_feature_eps_correspondence": {
+    "ExternalRiskEstimate": {
+      "index": 0,
+      "unit": "score_points",
+      "mutability": "consolidated_macro_score",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 33.0,
+      "raw_max": 94.0,
+      "raw_range": 61.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 credit score point",
+      "eps_norm_at_scale_1": 0.016393,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.016393,
+        "2.0": 0.032787,
+        "3.0": 0.04918
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.61,
+        "0.02": 1.22,
+        "0.05": 3.05,
+        "0.1": 6.1
+      }
+    },
+    "MSinceOldestTradeOpen": {
+      "index": 1,
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 2.0,
+      "raw_max": 803.0,
+      "raw_range": 801.0,
+      "delta_raw_unit": 12.0,
+      "step_rationale": "12 months (1 year of credit history)",
+      "eps_norm_at_scale_1": 0.014981,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 12.0,
+        "2.0": 24.0,
+        "3.0": 36.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.014981,
+        "2.0": 0.029963,
+        "3.0": 0.044944
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 8.01,
+        "0.02": 16.02,
+        "0.05": 40.05,
+        "0.1": 80.1
+      }
+    },
+    "MSinceMostRecentTradeOpen": {
+      "index": 2,
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 227.0,
+      "raw_range": 227.0,
+      "delta_raw_unit": 3.0,
+      "step_rationale": "3 months (1 quarter)",
+      "eps_norm_at_scale_1": 0.013216,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 3.0,
+        "2.0": 6.0,
+        "3.0": 9.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.013216,
+        "2.0": 0.026432,
+        "3.0": 0.039648
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 2.27,
+        "0.02": 4.54,
+        "0.05": 11.35,
+        "0.1": 22.7
+      }
+    },
+    "AverageMInFile": {
+      "index": 3,
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 4.0,
+      "raw_max": 322.0,
+      "raw_range": 318.0,
+      "delta_raw_unit": 6.0,
+      "step_rationale": "6 months (half-year average account age)",
+      "eps_norm_at_scale_1": 0.018868,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 6.0,
+        "2.0": 12.0,
+        "3.0": 18.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.018868,
+        "2.0": 0.037736,
+        "3.0": 0.056604
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 3.18,
+        "0.02": 6.36,
+        "0.05": 15.9,
+        "0.1": 31.8
+      }
+    },
+    "NumSatisfactoryTrades": {
+      "index": 4,
+      "unit": "count",
+      "mutability": "historical_slow",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 78.0,
+      "raw_range": 78.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 satisfactory trade account",
+      "eps_norm_at_scale_1": 0.012821,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.012821,
+        "2.0": 0.025641,
+        "3.0": 0.038462
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.78,
+        "0.02": 1.56,
+        "0.05": 3.9,
+        "0.1": 7.8
+      }
+    },
+    "NumTrades60Ever2DerogPubRec": {
+      "index": 5,
+      "unit": "count",
+      "mutability": "historical_immutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 17.0,
+      "raw_range": 17.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 trade 60+ days past due",
+      "eps_norm_at_scale_1": 0.058824,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.058824,
+        "2.0": 0.117647,
+        "3.0": 0.176471
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.17,
+        "0.02": 0.34,
+        "0.05": 0.85,
+        "0.1": 1.7
+      }
+    },
+    "NumTrades90Ever2DerogPubRec": {
+      "index": 6,
+      "unit": "count",
+      "mutability": "historical_immutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 16.0,
+      "raw_range": 16.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 trade 90+ days past due",
+      "eps_norm_at_scale_1": 0.0625,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.0625,
+        "2.0": 0.125,
+        "3.0": 0.1875
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.16,
+        "0.02": 0.32,
+        "0.05": 0.8,
+        "0.1": 1.6
+      }
+    },
+    "PercentTradesNeverDelq": {
+      "index": 7,
+      "unit": "percentage",
+      "mutability": "historical_immutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 100.0,
+      "raw_range": 100.0,
+      "delta_raw_unit": 2.0,
+      "step_rationale": "2 percentage points of non-delinquent trades",
+      "eps_norm_at_scale_1": 0.02,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 2.0,
+        "2.0": 4.0,
+        "3.0": 6.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.02,
+        "2.0": 0.04,
+        "3.0": 0.06
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 1.0,
+        "0.02": 2.0,
+        "0.05": 5.0,
+        "0.1": 10.0
+      }
+    },
+    "MSinceMostRecentDelq": {
+      "index": 8,
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 83.0,
+      "raw_range": 83.0,
+      "delta_raw_unit": 3.0,
+      "step_rationale": "3 months since most recent delinquency",
+      "eps_norm_at_scale_1": 0.036145,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 3.0,
+        "2.0": 6.0,
+        "3.0": 9.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.036145,
+        "2.0": 0.072289,
+        "3.0": 0.108434
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.83,
+        "0.02": 1.66,
+        "0.05": 4.15,
+        "0.1": 8.3
+      }
+    },
+    "MaxDelq2PublicRecLast12M": {
+      "index": 9,
+      "unit": "ordinal_code",
+      "mutability": "historical_immutable",
+      "frozen_in_p1_per_feature": true,
+      "raw_min": 0.0,
+      "raw_max": 7.0,
+      "raw_range": 7.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 ordinal delinquency rating step",
+      "eps_norm_at_scale_1": 0.142857,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.142857,
+        "2.0": 0.285714,
+        "3.0": 0.428571
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.07,
+        "0.02": 0.14,
+        "0.05": 0.35,
+        "0.1": 0.7
+      }
+    },
+    "MaxDelqEver": {
+      "index": 10,
+      "unit": "ordinal_code",
+      "mutability": "historical_immutable",
+      "frozen_in_p1_per_feature": true,
+      "raw_min": 2.0,
+      "raw_max": 8.0,
+      "raw_range": 6.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 ordinal delinquency rating step",
+      "eps_norm_at_scale_1": 0.166667,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.166667,
+        "2.0": 0.333333,
+        "3.0": 0.5
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.06,
+        "0.02": 0.12,
+        "0.05": 0.3,
+        "0.1": 0.6
+      }
+    },
+    "NumTotalTrades": {
+      "index": 11,
+      "unit": "count",
+      "mutability": "historical_slow",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 100.0,
+      "raw_range": 100.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 total trade account",
+      "eps_norm_at_scale_1": 0.01,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.01,
+        "2.0": 0.02,
+        "3.0": 0.03
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 1.0,
+        "0.02": 2.0,
+        "0.05": 5.0,
+        "0.1": 10.0
+      }
+    },
+    "NumTradesOpeninLast12M": {
+      "index": 12,
+      "unit": "count",
+      "mutability": "historical_slow",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 19.0,
+      "raw_range": 19.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 trade opened in last 12 months",
+      "eps_norm_at_scale_1": 0.052632,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.052632,
+        "2.0": 0.105263,
+        "3.0": 0.157895
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.19,
+        "0.02": 0.38,
+        "0.05": 0.95,
+        "0.1": 1.9
+      }
+    },
+    "PercentInstallTrades": {
+      "index": 13,
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 100.0,
+      "raw_range": 100.0,
+      "delta_raw_unit": 2.0,
+      "step_rationale": "2 percentage points of installment trades",
+      "eps_norm_at_scale_1": 0.02,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 2.0,
+        "2.0": 4.0,
+        "3.0": 6.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.02,
+        "2.0": 0.04,
+        "3.0": 0.06
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 1.0,
+        "0.02": 2.0,
+        "0.05": 5.0,
+        "0.1": 10.0
+      }
+    },
+    "MSinceMostRecentInqexcl7days": {
+      "index": 14,
+      "unit": "months",
+      "mutability": "monotonic_aging",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 24.0,
+      "raw_range": 24.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 month since most recent inquiry",
+      "eps_norm_at_scale_1": 0.041667,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.041667,
+        "2.0": 0.083333,
+        "3.0": 0.125
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.24,
+        "0.02": 0.48,
+        "0.05": 1.2,
+        "0.1": 2.4
+      }
+    },
+    "NumInqLast6M": {
+      "index": 15,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 29.0,
+      "raw_range": 29.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 credit inquiry in last 6 months",
+      "eps_norm_at_scale_1": 0.034483,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.034483,
+        "2.0": 0.068966,
+        "3.0": 0.103448
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.29,
+        "0.02": 0.58,
+        "0.05": 1.45,
+        "0.1": 2.9
+      }
+    },
+    "NumInqLast6Mexcl7days": {
+      "index": 16,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 29.0,
+      "raw_range": 29.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 credit inquiry in last 6 months excl. 7 days",
+      "eps_norm_at_scale_1": 0.034483,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.034483,
+        "2.0": 0.068966,
+        "3.0": 0.103448
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.29,
+        "0.02": 0.58,
+        "0.05": 1.45,
+        "0.1": 2.9
+      }
+    },
+    "NetFractionRevolvingBurden": {
+      "index": 17,
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 131.0,
+      "raw_range": 131.0,
+      "delta_raw_unit": 3.0,
+      "step_rationale": "3 percentage points of revolving utilization",
+      "eps_norm_at_scale_1": 0.022901,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 3.0,
+        "2.0": 6.0,
+        "3.0": 9.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.022901,
+        "2.0": 0.045802,
+        "3.0": 0.068702
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 1.31,
+        "0.02": 2.62,
+        "0.05": 6.55,
+        "0.1": 13.1
+      }
+    },
+    "NetFractionInstallBurden": {
+      "index": 18,
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 471.0,
+      "raw_range": 471.0,
+      "delta_raw_unit": 5.0,
+      "step_rationale": "5 percentage points of installment utilization",
+      "eps_norm_at_scale_1": 0.010616,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 5.0,
+        "2.0": 10.0,
+        "3.0": 15.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.010616,
+        "2.0": 0.021231,
+        "3.0": 0.031847
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 4.71,
+        "0.02": 9.42,
+        "0.05": 23.55,
+        "0.1": 47.1
+      }
+    },
+    "NumRevolvingTradesWBalance": {
+      "index": 19,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 32.0,
+      "raw_range": 32.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 revolving trade with active balance",
+      "eps_norm_at_scale_1": 0.03125,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.03125,
+        "2.0": 0.0625,
+        "3.0": 0.09375
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.32,
+        "0.02": 0.64,
+        "0.05": 1.6,
+        "0.1": 3.2
+      }
+    },
+    "NumInstallTradesWBalance": {
+      "index": 20,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 23.0,
+      "raw_range": 23.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 installment trade with active balance",
+      "eps_norm_at_scale_1": 0.043478,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.043478,
+        "2.0": 0.086957,
+        "3.0": 0.130435
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.23,
+        "0.02": 0.46,
+        "0.05": 1.15,
+        "0.1": 2.3
+      }
+    },
+    "NumBank2NatlTradesWHighUtilization": {
+      "index": 21,
+      "unit": "count",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 18.0,
+      "raw_range": 18.0,
+      "delta_raw_unit": 1.0,
+      "step_rationale": "1 high-utilization bankcard/national trade",
+      "eps_norm_at_scale_1": 0.055556,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 1.0,
+        "2.0": 2.0,
+        "3.0": 3.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.055556,
+        "2.0": 0.111111,
+        "3.0": 0.166667
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 0.18,
+        "0.02": 0.36,
+        "0.05": 0.9,
+        "0.1": 1.8
+      }
+    },
+    "PercentTradesWBalance": {
+      "index": 22,
+      "unit": "percentage",
+      "mutability": "short_term_mutable",
+      "frozen_in_p1_per_feature": false,
+      "raw_min": 0.0,
+      "raw_max": 100.0,
+      "raw_range": 100.0,
+      "delta_raw_unit": 2.0,
+      "step_rationale": "2 percentage points of trades with active balance",
+      "eps_norm_at_scale_1": 0.02,
+      "per_feature_raw_delta_by_scale": {
+        "1.0": 2.0,
+        "2.0": 4.0,
+        "3.0": 6.0
+      },
+      "per_feature_norm_eps_by_scale": {
+        "1.0": 0.02,
+        "2.0": 0.04,
+        "3.0": 0.06
+      },
+      "isotropic_raw_delta_by_eps": {
+        "0.01": 1.0,
+        "0.02": 2.0,
+        "0.05": 5.0,
+        "0.1": 10.0
+      }
+    }
+  },
+  "p1_clean_threshold_pass_rates": {
+    "delta_0": {
+      "delta": 0.0,
+      "implied_min_prob": 0.5,
+      "total_shallow_pass": 100,
+      "total_deep_pass": 100,
+      "by_stratum": {
+        "good_correct_near": {
+          "total": 20,
+          "shallow_pass": 20,
+          "deep_pass": 20
+        },
+        "good_correct_far": {
+          "total": 20,
+          "shallow_pass": 20,
+          "deep_pass": 20
+        },
+        "bad_correct_near": {
+          "total": 20,
+          "shallow_pass": 20,
+          "deep_pass": 20
+        },
+        "bad_correct_far": {
+          "total": 20,
+          "shallow_pass": 20,
+          "deep_pass": 20
+        },
+        "fp_near": {
+          "total": 5,
+          "shallow_pass": 5,
+          "deep_pass": 5
+        },
+        "fp_far": {
+          "total": 5,
+          "shallow_pass": 5,
+          "deep_pass": 5
+        },
+        "fn_near": {
+          "total": 5,
+          "shallow_pass": 5,
+          "deep_pass": 5
+        },
+        "fn_far": {
+          "total": 5,
+          "shallow_pass": 5,
+          "deep_pass": 5
+        }
+      }
+    },
+    "delta_0.5": {
+      "delta": 0.5,
+      "implied_min_prob": 0.6225,
+      "total_shallow_pass": 67,
+      "total_deep_pass": 65,
+      "by_stratum": {
+        "good_correct_near": {
+          "total": 20,
+          "shallow_pass": 9,
+          "deep_pass": 9
+        },
+        "good_correct_far": {
+          "total": 20,
+          "shallow_pass": 20,
+          "deep_pass": 20
+        },
+        "bad_correct_near": {
+          "total": 20,
+          "shallow_pass": 8,
+          "deep_pass": 6
+        },
+        "bad_correct_far": {
+          "total": 20,
+          "shallow_pass": 20,
+          "deep_pass": 20
+        },
+        "fp_near": {
+          "total": 5,
+          "shallow_pass": 0,
+          "deep_pass": 0
+        },
+        "fp_far": {
+          "total": 5,
+          "shallow_pass": 5,
+          "deep_pass": 5
+        },
+        "fn_near": {
+          "total": 5,
+          "shallow_pass": 0,
+          "deep_pass": 0
+        },
+        "fn_far": {
+          "total": 5,
+          "shallow_pass": 5,
+          "deep_pass": 5
+        }
+      }
+    },
+    "delta_1": {
+      "delta": 1.0,
+      "implied_min_prob": 0.7311,
+      "total_shallow_pass": 50,
+      "total_deep_pass": 50,
+      "by_stratum": {
+        "good_correct_near": {
+          "total": 20,
+          "shallow_pass": 0,
+          "deep_pass": 0
+        },
+        "good_correct_far": {
+          "total": 20,
+          "shallow_pass": 20,
+          "deep_pass": 20
+        },
+        "bad_correct_near": {
+          "total": 20,
+          "shallow_pass": 0,
+          "deep_pass": 0
+        },
+        "bad_correct_far": {
+          "total": 20,
+          "shallow_pass": 20,
+          "deep_pass": 20
+        },
+        "fp_near": {
+          "total": 5,
+          "shallow_pass": 0,
+          "deep_pass": 0
+        },
+        "fp_far": {
+          "total": 5,
+          "shallow_pass": 5,
+          "deep_pass": 5
+        },
+        "fn_near": {
+          "total": 5,
+          "shallow_pass": 0,
+          "deep_pass": 0
+        },
+        "fn_far": {
+          "total": 5,
+          "shallow_pass": 5,
+          "deep_pass": 5
+        }
+      }
+    }
+  },
+  "p1_per_feature_s1": {
+    "spec_name": "P1a_per_feature_s1",
+    "d05_spec_name": "P1b_per_feature_s1_delta0.5",
+    "scale_factor": 1.0,
+    "freeze_ordinal": true,
+    "eps_vector": [
+      0.016393441706895828,
+      0.01498127356171608,
+      0.013215859420597553,
+      0.01886792480945587,
+      0.012820512987673283,
+      0.05882352963089943,
+      0.0625,
+      0.019999999552965164,
+      0.03614457696676254,
+      0.0,
+      0.0,
+      0.009999999776482582,
+      0.05263157933950424,
+      0.019999999552965164,
+      0.0416666679084301,
+      0.03448275849223137,
+      0.03448275849223137,
+      0.022900763899087906,
+      0.010615711100399494,
+      0.03125,
+      0.043478261679410934,
+      0.0555555559694767,
+      0.019999999552965164
+    ],
+    "mean_box_width": 0.04447966068983078
+  },
+  "p2a_definition": {
+    "mutable_count": 9,
+    "frozen_count": 14,
+    "mutable_features": [
+      "PercentInstallTrades",
+      "NumInqLast6M",
+      "NumInqLast6Mexcl7days",
+      "NetFractionRevolvingBurden",
+      "NetFractionInstallBurden",
+      "NumRevolvingTradesWBalance",
+      "NumInstallTradesWBalance",
+      "NumBank2NatlTradesWHighUtilization",
+      "PercentTradesWBalance"
+    ],
+    "frozen_features": [
+      "ExternalRiskEstimate",
+      "MSinceOldestTradeOpen",
+      "MSinceMostRecentTradeOpen",
+      "AverageMInFile",
+      "NumSatisfactoryTrades",
+      "NumTrades60Ever2DerogPubRec",
+      "NumTrades90Ever2DerogPubRec",
+      "PercentTradesNeverDelq",
+      "MSinceMostRecentDelq",
+      "MaxDelq2PublicRecLast12M",
+      "MaxDelqEver",
+      "NumTotalTrades",
+      "NumTradesOpeninLast12M",
+      "MSinceMostRecentInqexcl7days"
+    ],
+    "default_eps": 0.05
+  },
+  "p2a_per_feature_s1": {
+    "spec_name": "P2a_mutable_per_feature_s1",
+    "scale_factor": 1.0,
+    "eps_mutable_vector": [
+      0.019999999552965164,
+      0.03448275849223137,
+      0.03448275849223137,
+      0.022900763899087906,
+      0.010615711100399494,
+      0.03125,
+      0.043478261679410934,
+      0.0555555559694767,
+      0.019999999552965164
+    ],
+    "mean_mutable_box_width": 0.052785638719797134
+  },
+  "p2b_definition": {
+    "property_type": "one_sided_directional_robustness_not_two_input_monotonicity",
+    "target_subset": "good_correct (40 profiles)",
+    "increasing_feature": "ExternalRiskEstimate",
+    "decreasing_feature": "NetFractionRevolvingBurden",
+    "eps_score_up": 0.3,
+    "eps_burden_down": 0.3,
+    "score_up_raw_points": 18.3,
+    "burden_down_raw_pct": 39.3
+  },
+  "p3_regions": {
+    "P3a_high_risk_iqr": {
+      "variant": "iqr",
+      "train_high_risk_pool_size": 52,
+      "train_samples_inside_box": 1,
+      "train_bad_rate_inside_box": 1.0,
+      "val_samples_inside_box": 0,
+      "val_bad_rate_inside_box": null,
+      "test_samples_inside_box": 0,
+      "test_bad_rate_inside_box": null,
+      "center_margin_bad_minus_good_shallow": 2.1828622817993164,
+      "center_margin_bad_minus_good_deep": 1.9798071384429932,
+      "core_raw_bounds": {
+        "ExternalRiskEstimate": [
+          33.0,
+          55.0
+        ],
+        "PercentTradesNeverDelq": [
+          0.0,
+          75.0
+        ],
+        "MaxDelq2PublicRecLast12M": [
+          0.0,
+          4.0
+        ],
+        "NetFractionRevolvingBurden": [
+          60.0,
+          131.0
+        ]
+      },
+      "core_norm_bounds": {
+        "ExternalRiskEstimate": [
+          0.0,
+          0.36065573770491804
+        ],
+        "PercentTradesNeverDelq": [
+          0.0,
+          0.75
+        ],
+        "MaxDelq2PublicRecLast12M": [
+          0.0,
+          0.5714285714285714
+        ],
+        "NetFractionRevolvingBurden": [
+          0.4580152671755725,
+          1.0
+        ]
+      },
+      "box_width_mean": 0.2004113793373108
+    },
+    "P3b_high_risk_q10_q90": {
+      "variant": "q10_q90",
+      "train_high_risk_pool_size": 52,
+      "train_samples_inside_box": 8,
+      "train_bad_rate_inside_box": 0.875,
+      "val_samples_inside_box": 2,
+      "val_bad_rate_inside_box": 1.0,
+      "test_samples_inside_box": 0,
+      "test_bad_rate_inside_box": null,
+      "center_margin_bad_minus_good_shallow": 2.1841468811035156,
+      "center_margin_bad_minus_good_deep": 2.0096845626831055,
+      "core_raw_bounds": {
+        "ExternalRiskEstimate": [
+          33.0,
+          55.0
+        ],
+        "PercentTradesNeverDelq": [
+          0.0,
+          75.0
+        ],
+        "MaxDelq2PublicRecLast12M": [
+          0.0,
+          4.0
+        ],
+        "NetFractionRevolvingBurden": [
+          60.0,
+          131.0
+        ]
+      },
+      "core_norm_bounds": {
+        "ExternalRiskEstimate": [
+          0.0,
+          0.36065573770491804
+        ],
+        "PercentTradesNeverDelq": [
+          0.0,
+          0.75
+        ],
+        "MaxDelq2PublicRecLast12M": [
+          0.0,
+          0.5714285714285714
+        ],
+        "NetFractionRevolvingBurden": [
+          0.4580152671755725,
+          1.0
+        ]
+      },
+      "box_width_mean": 0.27434271574020386
+    },
+    "P3c_high_risk_unconstrained": {
+      "variant": "unconstrained",
+      "train_high_risk_pool_size": 52,
+      "train_samples_inside_box": 52,
+      "train_bad_rate_inside_box": 0.8653846383094788,
+      "val_samples_inside_box": 6,
+      "val_bad_rate_inside_box": 1.0,
+      "test_samples_inside_box": 10,
+      "test_bad_rate_inside_box": 0.800000011920929,
+      "center_margin_bad_minus_good_shallow": 2.310431480407715,
+      "center_margin_bad_minus_good_deep": 2.118288040161133,
+      "core_raw_bounds": {
+        "ExternalRiskEstimate": [
+          33.0,
+          55.0
+        ],
+        "PercentTradesNeverDelq": [
+          0.0,
+          75.0
+        ],
+        "MaxDelq2PublicRecLast12M": [
+          0.0,
+          4.0
+        ],
+        "NetFractionRevolvingBurden": [
+          60.0,
+          131.0
+        ]
+      },
+      "core_norm_bounds": {
+        "ExternalRiskEstimate": [
+          0.0,
+          0.36065573770491804
+        ],
+        "PercentTradesNeverDelq": [
+          0.0,
+          0.75
+        ],
+        "MaxDelq2PublicRecLast12M": [
+          0.0,
+          0.5714285714285714
+        ],
+        "NetFractionRevolvingBurden": [
+          0.4580152671755725,
+          1.0
+        ]
+      },
+      "box_width_mean": 0.9227855801582336
+    }
+  },
+  "vnnlib_exports": {
+    "p3_manifest_csv": "data/vnnlib/p3/p3_instances.csv",
+    "validated_files": [
+      {
+        "file": "data/vnnlib/p3/p3a_high_risk_iqr.vnnlib",
+        "spec_name": "P3a_high_risk_iqr",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 0,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/p3/p3b_high_risk_q10_q90.vnnlib",
+        "spec_name": "P3b_high_risk_q10_q90",
+        "max_lb_err": 4.656612873077393e-10,
+        "max_ub_err": 0.0,
+        "target_class": 0,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/p3/p3c_high_risk_unconstrained.vnnlib",
+        "spec_name": "P3c_high_risk_unconstrained",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 0,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/samples/p1a_good_near.vnnlib",
+        "spec_name": "P1a_local_eps0.02",
+        "max_lb_err": 2.3283064365386963e-10,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/samples/p1a_good_far.vnnlib",
+        "spec_name": "P1a_local_eps0.02",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/samples/p1a_per_feature_s1_good_near.vnnlib",
+        "spec_name": "P1a_per_feature_s1",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/samples/p1a_per_feature_s1_good_far.vnnlib",
+        "spec_name": "P1a_per_feature_s1",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/samples/p1b_d05_good_near.vnnlib",
+        "spec_name": "P1b_margin_eps0.02_delta0.5",
+        "max_lb_err": 2.3283064365386963e-10,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.5
+      },
+      {
+        "file": "data/vnnlib/samples/p1b_d05_good_far.vnnlib",
+        "spec_name": "P1b_margin_eps0.02_delta0.5",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.5
+      },
+      {
+        "file": "data/vnnlib/samples/p2a_good_near.vnnlib",
+        "spec_name": "P2a_mutable_features",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/samples/p2a_good_far.vnnlib",
+        "spec_name": "P2a_mutable_features",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/samples/p2b_good_near.vnnlib",
+        "spec_name": "P2b_directional_improving",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.0
+      },
+      {
+        "file": "data/vnnlib/samples/p2b_good_far.vnnlib",
+        "spec_name": "P2b_directional_improving",
+        "max_lb_err": 0.0,
+        "max_ub_err": 0.0,
+        "target_class": 1,
+        "delta": 0.0
+      }
+    ]
+  }
+}
