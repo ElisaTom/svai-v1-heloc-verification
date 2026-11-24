@@ -880,13 +880,13 @@
     "delta_0.5": {
       "delta": 0.5,
       "implied_min_prob": 0.6225,
-      "total_shallow_pass": 67,
+      "total_shallow_pass": 66,
       "total_deep_pass": 65,
       "by_stratum": {
         "good_correct_near": {
           "total": 20,
-          "shallow_pass": 9,
-          "deep_pass": 9
+          "shallow_pass": 8,
+          "deep_pass": 8
         },
         "good_correct_far": {
           "total": 20,
@@ -896,7 +896,7 @@
         "bad_correct_near": {
           "total": 20,
           "shallow_pass": 8,
-          "deep_pass": 6
+          "deep_pass": 7
         },
         "bad_correct_far": {
           "total": 20,
@@ -1004,7 +1004,7 @@
       0.0555555559694767,
       0.019999999552965164
     ],
-    "mean_box_width": 0.04447966068983078
+    "mean_box_width": 0.044373638927936554
   },
   "p2a_definition": {
     "mutable_count": 9,
@@ -1052,7 +1052,7 @@
       0.0555555559694767,
       0.019999999552965164
     ],
-    "mean_mutable_box_width": 0.052785638719797134
+    "mean_mutable_box_width": 0.053270552307367325
   },
   "p2b_definition": {
     "property_type": "one_sided_directional_robustness_not_two_input_monotonicity",
@@ -1074,8 +1074,8 @@
       "val_bad_rate_inside_box": null,
       "test_samples_inside_box": 0,
       "test_bad_rate_inside_box": null,
-      "center_margin_bad_minus_good_shallow": 2.1828622817993164,
-      "center_margin_bad_minus_good_deep": 1.9798071384429932,
+      "center_margin_bad_minus_good_shallow": 2.1882433891296387,
+      "center_margin_bad_minus_good_deep": 1.9790809154510498,
       "core_raw_bounds": {
         "ExternalRiskEstimate": [
           33.0,
@@ -1123,8 +1123,8 @@
       "val_bad_rate_inside_box": 1.0,
       "test_samples_inside_box": 0,
       "test_bad_rate_inside_box": null,
-      "center_margin_bad_minus_good_shallow": 2.1841468811035156,
-      "center_margin_bad_minus_good_deep": 2.0096845626831055,
+      "center_margin_bad_minus_good_shallow": 2.1918132305145264,
+      "center_margin_bad_minus_good_deep": 2.0097055435180664,
       "core_raw_bounds": {
         "ExternalRiskEstimate": [
           33.0,
@@ -1172,8 +1172,8 @@
       "val_bad_rate_inside_box": 1.0,
       "test_samples_inside_box": 10,
       "test_bad_rate_inside_box": 0.800000011920929,
-      "center_margin_bad_minus_good_shallow": 2.310431480407715,
-      "center_margin_bad_minus_good_deep": 2.118288040161133,
+      "center_margin_bad_minus_good_shallow": 2.3380255699157715,
+      "center_margin_bad_minus_good_deep": 2.1222457885742188,
       "core_raw_bounds": {
         "ExternalRiskEstimate": [
           33.0,

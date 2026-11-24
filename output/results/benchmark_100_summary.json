@@ -3,25 +3,25 @@
     "seed": 0,
     "total_instances": 100,
     "selection_strategy": "consensus_stratified_quartiles",
-    "test_accuracy_shallow": 0.7202702760696411,
-    "test_accuracy_deep": 0.7135134935379028,
+    "test_accuracy_shallow": 0.7209459543228149,
+    "test_accuracy_deep": 0.712837815284729,
     "concordant_both_correct_rate": 0.704054057598114,
     "pairwise_test_agreement": 0.9743243455886841,
     "candidate_pool_sizes": {
       "good_correct": 479,
       "bad_correct": 563,
-      "false_positives": 185,
-      "false_negatives": 215
+      "false_positives": 184,
+      "false_negatives": 216
     },
     "quartile_thresholds": {
-      "good_correct_near_q25": 0.7308778762817383,
-      "good_correct_far_q75": 1.7452032566070557,
-      "bad_correct_near_q25": 0.7454807758331299,
-      "bad_correct_far_q75": 1.7620453834533691,
-      "fp_near_q75": -0.4022613763809204,
-      "fp_far_q25": -1.1961567401885986,
-      "fn_near_q75": -0.4170471429824829,
-      "fn_far_q25": -1.3345468044281006
+      "good_correct_near_q25": 0.7311517000198364,
+      "good_correct_far_q75": 1.739254355430603,
+      "bad_correct_near_q25": 0.7440292835235596,
+      "bad_correct_far_q75": 1.7616486549377441,
+      "fp_near_q75": -0.4023400843143463,
+      "fp_far_q25": -1.1935495138168335,
+      "fn_near_q75": -0.4125101566314697,
+      "fn_far_q25": -1.3293431997299194
     }
   },
   "strata_counts": {
@@ -42,33 +42,33 @@
       "y_true": 1,
       "y_pred": 1,
       "margin_shallow": {
-        "min": 0.03757449984550476,
-        "mean": 0.43649959079921247,
-        "median": 0.48910829424858093,
-        "max": 0.731939435005188,
-        "std": 0.21173171000024094
+        "min": 0.04050054773688316,
+        "mean": 0.41412266362458466,
+        "median": 0.4615119695663452,
+        "max": 0.7223420143127441,
+        "std": 0.19519535699746107
       },
       "margin_deep": {
-        "min": 0.03536021709442139,
-        "mean": 0.4751463919878006,
-        "median": 0.47083190083503723,
-        "max": 0.7464504241943359,
-        "std": 0.2191472991028676
+        "min": 0.03294353932142258,
+        "mean": 0.4609365452080965,
+        "median": 0.4575510621070862,
+        "max": 0.7480756044387817,
+        "std": 0.21196725057503463
       },
       "margin_mean": {
-        "min": 0.036467358469963074,
-        "mean": 0.45582299008965493,
-        "median": 0.47996532917022705,
-        "max": 0.7234086394309998,
-        "std": 0.21072096481821262
+        "min": 0.03672204166650772,
+        "mean": 0.4375296015292406,
+        "median": 0.4519300013780594,
+        "max": 0.7134741544723511,
+        "std": 0.19874130454435576
       },
       "financial_profiles_mean": {
-        "ExternalRiskEstimate": 77.25,
-        "NetFractionRevolvingBurden": 20.7,
-        "PercentTradesNeverDelq": 96.1,
-        "NumSatisfactoryTrades": 21.25,
-        "MSinceMostRecentInqexcl7days": 2.65,
-        "NumTotalTrades": 21.4
+        "ExternalRiskEstimate": 77.0,
+        "NetFractionRevolvingBurden": 21.35,
+        "PercentTradesNeverDelq": 96.5,
+        "NumSatisfactoryTrades": 21.7,
+        "MSinceMostRecentInqexcl7days": 2.25,
+        "NumTotalTrades": 21.55
       }
     },
     "good_correct_far": {
@@ -78,33 +78,33 @@
       "y_true": 1,
       "y_pred": 1,
       "margin_shallow": {
-        "min": 1.8136178255081177,
-        "mean": 2.4838215529918672,
-        "median": 2.6236488819122314,
-        "max": 3.022665023803711,
-        "std": 0.35480069177591467
+        "min": 1.800199270248413,
+        "mean": 2.4330274939537047,
+        "median": 2.5517642498016357,
+        "max": 3.0162911415100098,
+        "std": 0.3637657767981584
       },
       "margin_deep": {
-        "min": 1.8732317686080933,
-        "mean": 2.3289674639701845,
-        "median": 2.407458782196045,
-        "max": 2.596022844314575,
-        "std": 0.25492869802926393
+        "min": 1.8692450523376465,
+        "mean": 2.2819667994976043,
+        "median": 2.3767021894454956,
+        "max": 2.5823264122009277,
+        "std": 0.2621683306529913
       },
       "margin_mean": {
-        "min": 1.8434247970581055,
-        "mean": 2.406394511461258,
-        "median": 2.512868285179138,
-        "max": 2.8093438148498535,
-        "std": 0.30350981379665826
+        "min": 1.8402584791183472,
+        "mean": 2.357497143745422,
+        "median": 2.4601110219955444,
+        "max": 2.7993087768554688,
+        "std": 0.31167680611672605
       },
       "financial_profiles_mean": {
-        "ExternalRiskEstimate": 85.05,
-        "NetFractionRevolvingBurden": 11.45,
-        "PercentTradesNeverDelq": 99.25,
-        "NumSatisfactoryTrades": 24.2,
-        "MSinceMostRecentInqexcl7days": 19.9,
-        "NumTotalTrades": 26.2
+        "ExternalRiskEstimate": 84.95,
+        "NetFractionRevolvingBurden": 10.7,
+        "PercentTradesNeverDelq": 99.1,
+        "NumSatisfactoryTrades": 24.05,
+        "MSinceMostRecentInqexcl7days": 18.7,
+        "NumTotalTrades": 26.1
       }
     },
     "bad_correct_near": {
@@ -114,25 +114,25 @@
       "y_true": 0,
       "y_pred": 0,
       "margin_shallow": {
-        "min": 0.04199950769543648,
-        "mean": 0.4185572339221835,
-        "median": 0.453199565410614,
-        "max": 0.758163571357727,
-        "std": 0.23602871493979236
+        "min": 0.030627679079771042,
+        "mean": 0.4204795924946666,
+        "median": 0.46002717316150665,
+        "max": 0.740414023399353,
+        "std": 0.2365827480389506
       },
       "margin_deep": {
-        "min": 0.010772034525871277,
-        "mean": 0.3723252944648266,
-        "median": 0.36869649589061737,
-        "max": 0.7865716814994812,
-        "std": 0.23507762407151928
+        "min": 0.00644596666097641,
+        "mean": 0.37441972494125364,
+        "median": 0.37877367436885834,
+        "max": 0.7946611642837524,
+        "std": 0.23485634493987206
       },
       "margin_mean": {
-        "min": 0.041417405009269714,
-        "mean": 0.3954412668943405,
-        "median": 0.4109480381011963,
-        "max": 0.7452078461647034,
-        "std": 0.22999896936051484
+        "min": 0.03950032964348793,
+        "mean": 0.397449660487473,
+        "median": 0.42392848432064056,
+        "max": 0.7352256178855896,
+        "std": 0.23014188867277538
       },
       "financial_profiles_mean": {
         "ExternalRiskEstimate": 70.95,
@@ -150,33 +150,33 @@
       "y_true": 0,
       "y_pred": 0,
       "margin_shallow": {
-        "min": 1.8145407438278198,
-        "mean": 2.110523355007172,
-        "median": 2.1370999813079834,
-        "max": 2.571599006652832,
-        "std": 0.22418370183398728
+        "min": 1.8210780620574951,
+        "mean": 2.1056180238723754,
+        "median": 2.0473438501358032,
+        "max": 2.5890796184539795,
+        "std": 0.24374762336899045
       },
       "margin_deep": {
-        "min": 1.7194180488586426,
-        "mean": 1.9492019176483155,
-        "median": 1.9512279629707336,
-        "max": 2.209751844406128,
-        "std": 0.15029593187118206
+        "min": 1.715843677520752,
+        "mean": 1.9330248415470124,
+        "median": 1.9132116436958313,
+        "max": 2.225966215133667,
+        "std": 0.1393211781149365
       },
       "margin_mean": {
-        "min": 1.7970924377441406,
-        "mean": 2.0298626244068148,
-        "median": 2.0367634296417236,
-        "max": 2.3767757415771484,
-        "std": 0.18206202158491666
+        "min": 1.799529790878296,
+        "mean": 2.0193214058876037,
+        "median": 1.959183931350708,
+        "max": 2.4075229167938232,
+        "std": 0.1871900930227305
       },
       "financial_profiles_mean": {
-        "ExternalRiskEstimate": 60.75,
-        "NetFractionRevolvingBurden": 74.3,
-        "PercentTradesNeverDelq": 81.95,
-        "NumSatisfactoryTrades": 13.75,
-        "MSinceMostRecentInqexcl7days": 0.4,
-        "NumTotalTrades": 14.3
+        "ExternalRiskEstimate": 61.15,
+        "NetFractionRevolvingBurden": 73.5,
+        "PercentTradesNeverDelq": 89.25,
+        "NumSatisfactoryTrades": 18.8,
+        "MSinceMostRecentInqexcl7days": 0.3,
+        "NumTotalTrades": 19.5
       }
     },
     "fp_near": {
@@ -186,33 +186,33 @@
       "y_true": 0,
       "y_pred": 1,
       "margin_shallow": {
-        "min": -0.34137237071990967,
-        "mean": -0.23616357147693634,
-        "median": -0.2688755989074707,
-        "max": -0.056105390191078186,
-        "std": 0.11715861501614253
+        "min": -0.3459744453430176,
+        "mean": -0.23768828064203262,
+        "median": -0.257202684879303,
+        "max": -0.05555165559053421,
+        "std": 0.11803323354106944
       },
       "margin_deep": {
-        "min": -0.47948312759399414,
-        "mean": -0.3086669921875,
-        "median": -0.33775413036346436,
-        "max": -0.13109029829502106,
-        "std": 0.129921447286033
+        "min": -0.4768034815788269,
+        "mean": -0.29305037707090376,
+        "median": -0.32911092042922974,
+        "max": -0.07031194120645523,
+        "std": 0.14950890916091253
       },
       "margin_mean": {
-        "min": -0.3741793632507324,
-        "mean": -0.2724152833223343,
-        "median": -0.33846914768218994,
-        "max": -0.09359784424304962,
-        "std": 0.11657209993941794
+        "min": -0.36700308322906494,
+        "mean": -0.26536933034658433,
+        "median": -0.33748504519462585,
+        "max": -0.06293179839849472,
+        "std": 0.12610611951001488
       },
       "financial_profiles_mean": {
-        "ExternalRiskEstimate": 76.2,
-        "NetFractionRevolvingBurden": 16.2,
-        "PercentTradesNeverDelq": 93.2,
-        "NumSatisfactoryTrades": 21.6,
+        "ExternalRiskEstimate": 75.4,
+        "NetFractionRevolvingBurden": 22.0,
+        "PercentTradesNeverDelq": 95.4,
+        "NumSatisfactoryTrades": 23.8,
         "MSinceMostRecentInqexcl7days": 0.4,
-        "NumTotalTrades": 21.6
+        "NumTotalTrades": 23.8
       }
     },
     "fp_far": {
@@ -222,33 +222,33 @@
       "y_true": 0,
       "y_pred": 1,
       "margin_shallow": {
-        "min": -2.097700595855713,
-        "mean": -1.5359449148178101,
-        "median": -1.394523024559021,
-        "max": -1.184126853942871,
-        "std": 0.3594185625526045
+        "min": -2.081983804702759,
+        "mean": -1.6752930164337159,
+        "median": -1.6574716567993164,
+        "max": -1.3374276161193848,
+        "std": 0.2660139259617432
       },
       "margin_deep": {
-        "min": -1.933224081993103,
-        "mean": -1.4873517036437989,
-        "median": -1.4600915908813477,
-        "max": -1.220799446105957,
-        "std": 0.2699630626113472
+        "min": -1.9191980361938477,
+        "mean": -1.6277695655822755,
+        "median": -1.5977537631988525,
+        "max": -1.3428757190704346,
+        "std": 0.23273438718379544
       },
       "margin_mean": {
-        "min": -2.0154623985290527,
-        "mean": -1.5116483449935914,
-        "median": -1.427307367324829,
-        "max": -1.202463150024414,
-        "std": 0.31227752376246865
+        "min": -2.0005908012390137,
+        "mean": -1.6515312910079956,
+        "median": -1.6084227561950684,
+        "max": -1.3401516675949097,
+        "std": 0.2423299059333887
       },
       "financial_profiles_mean": {
-        "ExternalRiskEstimate": 81.8,
-        "NetFractionRevolvingBurden": 8.6,
+        "ExternalRiskEstimate": 81.2,
+        "NetFractionRevolvingBurden": 11.2,
         "PercentTradesNeverDelq": 98.4,
-        "NumSatisfactoryTrades": 23.6,
-        "MSinceMostRecentInqexcl7days": 5.6,
-        "NumTotalTrades": 25.2
+        "NumSatisfactoryTrades": 27.8,
+        "MSinceMostRecentInqexcl7days": 7.4,
+        "NumTotalTrades": 29.0
       }
     },
     "fn_near": {
@@ -258,33 +258,33 @@
       "y_true": 1,
       "y_pred": 0,
       "margin_shallow": {
-        "min": -0.3184257745742798,
-        "mean": -0.25173873007297515,
-        "median": -0.24296638369560242,
-        "max": -0.15911662578582764,
-        "std": 0.06707505470345937
+        "min": -0.3327556252479553,
+        "mean": -0.2513024747371674,
+        "median": -0.24033227562904358,
+        "max": -0.15643078088760376,
+        "std": 0.0722382555044406
       },
       "margin_deep": {
-        "min": -0.2574104070663452,
-        "mean": -0.19379256963729857,
-        "median": -0.2246217280626297,
-        "max": -0.09933677315711975,
-        "std": 0.06717193506012378
+        "min": -0.25026991963386536,
+        "mean": -0.19490884989500046,
+        "median": -0.22269025444984436,
+        "max": -0.09627481549978256,
+        "std": 0.06432967442514055
       },
       "margin_mean": {
-        "min": -0.2879180908203125,
-        "mean": -0.22276564836502075,
-        "median": -0.2410992681980133,
-        "max": -0.1292266994714737,
-        "std": 0.06509008719083818
+        "min": -0.29151278734207153,
+        "mean": -0.22310566604137422,
+        "median": -0.24042724072933197,
+        "max": -0.12635280191898346,
+        "std": 0.0660435807296717
       },
       "financial_profiles_mean": {
-        "ExternalRiskEstimate": 73.0,
-        "NetFractionRevolvingBurden": 27.8,
-        "PercentTradesNeverDelq": 95.8,
-        "NumSatisfactoryTrades": 26.4,
-        "MSinceMostRecentInqexcl7days": 2.8,
-        "NumTotalTrades": 29.8
+        "ExternalRiskEstimate": 73.2,
+        "NetFractionRevolvingBurden": 13.6,
+        "PercentTradesNeverDelq": 93.4,
+        "NumSatisfactoryTrades": 22.6,
+        "MSinceMostRecentInqexcl7days": 2.0,
+        "NumTotalTrades": 25.0
       }
     },
     "fn_far": {
@@ -294,25 +294,25 @@
       "y_true": 1,
       "y_pred": 0,
       "margin_shallow": {
-        "min": -2.8110568523406982,
-        "mean": -2.159929943084717,
-        "median": -1.9816927909851074,
-        "max": -1.6168432235717773,
-        "std": 0.48069009696229104
+        "min": -2.8168132305145264,
+        "mean": -2.1608798027038576,
+        "median": -1.9768222570419312,
+        "max": -1.6146072149276733,
+        "std": 0.4839735164237824
       },
       "margin_deep": {
-        "min": -2.2525665760040283,
-        "mean": -1.9568652153015136,
-        "median": -1.9175772666931152,
-        "max": -1.6710339784622192,
-        "std": 0.22046668037633427
+        "min": -2.2442939281463623,
+        "mean": -1.9520063161849976,
+        "median": -1.9115639925003052,
+        "max": -1.6709105968475342,
+        "std": 0.21769744603891067
       },
       "margin_mean": {
-        "min": -2.5318117141723633,
-        "mean": -2.058397579193115,
-        "median": -1.9496350288391113,
-        "max": -1.6439385414123535,
-        "std": 0.3496951969260416
+        "min": -2.5305535793304443,
+        "mean": -2.0564430713653565,
+        "median": -1.9441931247711182,
+        "max": -1.642758846282959,
+        "std": 0.3499927158208713
       },
       "financial_profiles_mean": {
         "ExternalRiskEstimate": 62.8,
