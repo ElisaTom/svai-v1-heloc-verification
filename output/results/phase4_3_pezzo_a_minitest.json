@@ -1,0 +1,328 @@
+{
+  "device": "cuda",
+  "records": [
+    {
+      "instance_id": 11,
+      "model_name": "MLP-Shallow",
+      "spec_name": "P2a_pf_s1",
+      "split_mode": "relu_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 1.2382106999866664,
+      "visited_domains": 4,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.007800344377756119,
+      "alpha_lb": -0.020467758178710938,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            4,
+            0.0817105770111084
+          ]
+        ]
+      },
+      "case_label": "P2a_pf_s1[11] (9 active dims)"
+    },
+    {
+      "instance_id": 11,
+      "model_name": "MLP-Shallow",
+      "spec_name": "P2a_pf_s1",
+      "split_mode": "input_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 0.8033155000011902,
+      "visited_domains": 21,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.007800344377756119,
+      "alpha_lb": -0.020467758178710938,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            21,
+            0.289215087890625
+          ]
+        ]
+      },
+      "case_label": "P2a_pf_s1[11] (9 active dims)"
+    },
+    {
+      "instance_id": 11,
+      "model_name": "MLP-Deep",
+      "spec_name": "P2a_pf_s1",
+      "split_mode": "relu_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 1.5556488999864087,
+      "visited_domains": 4,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.009017445147037506,
+      "alpha_lb": -0.00766444206237793,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            4,
+            0.05004143714904785
+          ]
+        ]
+      },
+      "case_label": "P2a_pf_s1[11] (9 active dims)"
+    },
+    {
+      "instance_id": 11,
+      "model_name": "MLP-Deep",
+      "spec_name": "P2a_pf_s1",
+      "split_mode": "input_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 1.667175300011877,
+      "visited_domains": 17,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.009017445147037506,
+      "alpha_lb": -0.00766444206237793,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            17,
+            0.7465207576751709
+          ]
+        ]
+      },
+      "case_label": "P2a_pf_s1[11] (9 active dims)"
+    },
+    {
+      "instance_id": 29,
+      "model_name": "MLP-Shallow",
+      "spec_name": "P1a_per_feature_s3",
+      "split_mode": "relu_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 2.3559974000090733,
+      "visited_domains": 28,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.09320042282342911,
+      "alpha_lb": -0.262462854385376,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            28,
+            1.1002082824707031
+          ]
+        ]
+      },
+      "case_label": "P1a_pf_s3[29] (21 active dims)"
+    },
+    {
+      "instance_id": 29,
+      "model_name": "MLP-Shallow",
+      "spec_name": "P1a_per_feature_s3",
+      "split_mode": "input_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 3.6481092000030912,
+      "visited_domains": 97,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.09320042282342911,
+      "alpha_lb": -0.262462854385376,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            97,
+            2.4227824211120605
+          ]
+        ]
+      },
+      "case_label": "P1a_pf_s3[29] (21 active dims)"
+    },
+    {
+      "instance_id": 0,
+      "model_name": "MLP-Shallow",
+      "spec_name": "P3b_high_risk_q10_q90",
+      "split_mode": "relu_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 4.8329686999786645,
+      "visited_domains": 84,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.34578657150268555,
+      "alpha_lb": -0.4119805097579956,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            84,
+            3.806084632873535
+          ]
+        ]
+      },
+      "case_label": "P3b_q10_q90[0] (23 active dims)"
+    },
+    {
+      "instance_id": 0,
+      "model_name": "MLP-Shallow",
+      "spec_name": "P3b_high_risk_q10_q90",
+      "split_mode": "input_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 1.7450970000063535,
+      "visited_domains": 33,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.34578657150268555,
+      "alpha_lb": -0.4119805097579956,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            33,
+            0.6589229106903076
+          ]
+        ]
+      },
+      "case_label": "P3b_q10_q90[0] (23 active dims)"
+    },
+    {
+      "instance_id": 0,
+      "model_name": "MLP-Deep",
+      "spec_name": "P3b_high_risk_q10_q90",
+      "split_mode": "relu_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 5.648437199997716,
+      "visited_domains": 12,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.4033353924751282,
+      "alpha_lb": -0.15943646430969238,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            12,
+            1.4612805843353271
+          ]
+        ]
+      },
+      "case_label": "P3b_q10_q90[0] (23 active dims)"
+    },
+    {
+      "instance_id": 0,
+      "model_name": "MLP-Deep",
+      "spec_name": "P3b_high_risk_q10_q90",
+      "split_mode": "input_split",
+      "stage": "bab",
+      "status": "safe",
+      "raw_status": "verified",
+      "elapsed_sec": 6.855052600003546,
+      "visited_domains": 13,
+      "bab_min_lb": 1.0000000116860974e-07,
+      "pgd_margin": 0.4033353924751282,
+      "alpha_lb": -0.15943646430969238,
+      "cex_valid": null,
+      "cex_margin": null,
+      "cex_max_box_violation": null,
+      "cex_onnx_margin": null,
+      "cex_onnx_max_logit_diff": null,
+      "metadata": {
+        "bab_raw": [
+          [
+            0,
+            1.0000000116860974e-07,
+            13,
+            1.2029085159301758
+          ]
+        ]
+      },
+      "case_label": "P3b_q10_q90[0] (23 active dims)"
+    }
+  ],
+  "cex_sanity_check": {
+    "instance_id": 0,
+    "model_name": "MLP-Shallow",
+    "spec_name": "P3c_high_risk_unconstrained",
+    "split_mode": "relu_split",
+    "stage": "bab",
+    "status": "unsafe-pgd",
+    "raw_status": "falsified",
+    "elapsed_sec": 0.035184600012144074,
+    "visited_domains": 0,
+    "bab_min_lb": null,
+    "pgd_margin": null,
+    "alpha_lb": null,
+    "cex_valid": true,
+    "cex_margin": -1.117395281791687,
+    "cex_max_box_violation": 0.0,
+    "cex_onnx_margin": -1.1173951625823975,
+    "cex_onnx_max_logit_diff": 5.960464477539063e-08,
+    "metadata": {
+      "bab_raw": [],
+      "cex_source": "cex_file"
+    }
+  }
+}
