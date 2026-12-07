@@ -21,21 +21,21 @@ from src.specifications import (
 from src.verify_abcrown import verify_single_instance_abcrown
 
 
-def run_pezzo_a_mini_test() -> None:
+def run_abcrown_mini_test() -> None:
     data_dir = PROJECT_ROOT / "data"
     models_dir = PROJECT_ROOT / "models"
     results_dir = PROJECT_ROOT / "output" / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Running Phase 4.3 Pezzo A mini-test on device: {device}")
+    print(f"Running alpha,beta-CROWN mini-test on device: {device}")
 
     benchmark = load_benchmark(data_dir / "benchmark_100.pt")
     domain_meta, scaler_params = load_domain_and_scaler(data_dir)
     mutable_indices_p2 = [int(i) for i in domain_meta["mutable_indices_p2"]]
     X_train = torch.load(data_dir / "X_train.pt", weights_only=True)
     X_train_raw = torch.load(data_dir / "X_train_raw.pt", weights_only=True)
-    p41_cache = torch.load(results_dir / "phase4_1_per_profile_bounds.pt", weights_only=False)
+    p41_cache = torch.load(results_dir / "incomplete_per_profile_bounds.pt", weights_only=False)
 
     models = {
         "MLP-Shallow": load_trained_model("mlp_shallow", models_dir / "mlp_shallow.pt", map_location=device).to(device),
@@ -175,11 +175,11 @@ def run_pezzo_a_mini_test() -> None:
         f"max_box_viol={cex_res.cex_check.max_box_violation:.3e}"
     )
 
-    out_path = results_dir / "phase4_3_pezzo_a_minitest.json"
+    out_path = results_dir / "abcrown_minitest.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"device": device, "records": records, "cex_sanity_check": cex_res.to_dict()}, f, indent=2)
-    print(f"\nSaved Pezzo A mini-test summary: {out_path.relative_to(PROJECT_ROOT)}")
+    print(f"\nSaved mini-test summary: {out_path.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":
-    run_pezzo_a_mini_test()
+    run_abcrown_mini_test()

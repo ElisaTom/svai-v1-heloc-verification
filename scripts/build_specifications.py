@@ -78,7 +78,7 @@ def run_specification_build() -> None:
     strata = benchmark["strata"]
     strata_group = benchmark["strata_group"]
 
-    # Step 2.1 consensus check: both models agree on predicted class c for all 100 profiles
+    # Consensus check: both models agree on predicted class c for all 100 profiles
     assert torch.equal(y_pred_shallow, y_pred_deep), "Predicted classes differ between models on benchmark"
     c_ref = y_pred_shallow.clone()
 
@@ -470,7 +470,7 @@ def run_specification_build() -> None:
         json.dump(summary_payload, f, indent=2)
     print(f"Saved specifications summary: {summary_path.relative_to(PROJECT_ROOT)}")
 
-    # Plot overview figure (strictly sentence case, no Title Case, no Oxford comma)
+    # Plot overview figure
     fig, axes = plt.subplots(1, 2, figsize=(16.0, 6.8), dpi=300, gridspec_kw={"width_ratios": [0.95, 1.45]})
 
     # Left subplot: predicted-class clean margin across benchmark groups against P1b delta thresholds
@@ -541,7 +541,7 @@ def run_specification_build() -> None:
     ax_right.legend(loc="lower right", fontsize=8.0, framealpha=0.92)
 
     plt.tight_layout()
-    fig_path = figures_dir / "phase2_specifications_overview.png"
+    fig_path = figures_dir / "specifications_overview.png"
     plt.savefig(fig_path, dpi=300)
     plt.close()
     print(f"Saved overview figure: {fig_path.relative_to(PROJECT_ROOT)}")

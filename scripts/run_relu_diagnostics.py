@@ -247,7 +247,7 @@ def _plot_isotropic_and_multiproperty(
     plt.close(fig)
 
 
-def run_microphase_4_2() -> None:
+def run_relu_diagnostics() -> None:
     data_dir = PROJECT_ROOT / "data"
     models_dir = PROJECT_ROOT / "models"
     results_dir = PROJECT_ROOT / "output" / "results"
@@ -256,14 +256,14 @@ def run_microphase_4_2() -> None:
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Running Microphase 4.2 ReLU diagnostics on device: {device}")
+    print(f"Running ReLU diagnostics on device: {device}")
 
     benchmark = load_benchmark(data_dir / "benchmark_100.pt")
     domain_meta, scaler_params = load_domain_and_scaler(data_dir)
     mutable_indices_p2 = [int(i) for i in domain_meta["mutable_indices_p2"]]
     X_train = torch.load(data_dir / "X_train.pt", weights_only=True)
     X_train_raw = torch.load(data_dir / "X_train_raw.pt", weights_only=True)
-    p41_cache = torch.load(results_dir / "phase4_1_per_profile_bounds.pt", weights_only=False)
+    p41_cache = torch.load(results_dir / "incomplete_per_profile_bounds.pt", weights_only=False)
 
     models = {
         "MLP-Shallow": load_trained_model("mlp_shallow", models_dir / "mlp_shallow.pt", map_location=device).to(device),
@@ -360,11 +360,11 @@ def run_microphase_4_2() -> None:
                     cons["layer1_max_upper_diff"],
                 )
 
-                # Cross-check lb against Phase 4.1 cache
+                # Cross-check lb against saved incomplete-verification cache
                 for meth, diag in [("IBP", diag_ibp), ("CROWN", diag_cr)]:
                     lb_p41 = p41_m["methods"][meth]["lb_by_budget"][k]
                     assert float(torch.max(torch.abs(diag.lb - lb_p41)).item()) <= 1e-4, (
-                        f"LB mismatch vs Phase 4.1 on {grid_key} | {model_name} | {meth} | budget={b_val}"
+                        f"LB mismatch vs incomplete cache on {grid_key} | {model_name} | {meth} | budget={b_val}"
                     )
 
                     rec = diag.summary_dict()
@@ -490,24 +490,24 @@ def run_microphase_4_2() -> None:
             )
 
     # Save artifacts
-    json_path = results_dir / "phase4_2_relu_diagnostics_summary.json"
+    json_path = results_dir / "relu_diagnostics_summary.json"
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    layer_csv_path = results_dir / "phase4_2_layerwise_table.csv"
+    layer_csv_path = results_dir / "relu_layerwise_table.csv"
     with open(layer_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(layer_csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(layer_csv_rows)
 
-    corr_csv_path = results_dir / "phase4_2_profile_correlation.csv"
+    corr_csv_path = results_dir / "relu_profile_correlation.csv"
     with open(corr_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(corr_csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(corr_csv_rows)
 
-    fig1_path = figures_dir / "phase4_2_unstable_relus_depth.png"
-    fig2_path = figures_dir / "phase4_2_p3_and_isotropic_relus.png"
+    fig1_path = figures_dir / "unstable_relus_depth.png"
+    fig2_path = figures_dir / "p3_and_isotropic_relus.png"
     _plot_depth_and_layerwise(summary, scatter_s3_cache, fig1_path)
     _plot_isotropic_and_multiproperty(summary, fig2_path)
 
@@ -517,25 +517,25 @@ def run_microphase_4_2() -> None:
     print(f"Saved figure 1:       {fig1_path.relative_to(PROJECT_ROOT)}")
     print(f"Saved figure 2:       {fig2_path.relative_to(PROJECT_ROOT)}")
     print(
-        f"All {summary['consistency_checks']['total_checks']} Layer-1 & Phase 4.1 consistency checks PASSED "
+        f"All {summary['consistency_checks']['total_checks']} Layer-1 & incomplete-cache consistency checks PASSED "
         f"(max Layer-1 IBP/CROWN diff = {summary['consistency_checks']['max_layer1_diff']:.3e})."
     )
 
 
-def replot_phase_4_2_from_saved() -> None:
-    """Regenerate Phase 4.2 figures from saved summary JSON and s=3.0 diagnostics."""
+def replot_relu_diagnostics_from_saved() -> None:
+    """Regenerate ReLU diagnostics figures from saved summary JSON and s=3.0 diagnostics."""
     data_dir = PROJECT_ROOT / "data"
     models_dir = PROJECT_ROOT / "models"
     results_dir = PROJECT_ROOT / "output" / "results"
     figures_dir = PROJECT_ROOT / "output" / "figures"
 
-    with open(results_dir / "phase4_2_relu_diagnostics_summary.json", "r", encoding="utf-8") as f:
+    with open(results_dir / "relu_diagnostics_summary.json", "r", encoding="utf-8") as f:
         summary = json.load(f)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     benchmark = load_benchmark(data_dir / "benchmark_100.pt")
     domain_meta, scaler_params = load_domain_and_scaler(data_dir)
-    p41_cache = torch.load(results_dir / "phase4_1_per_profile_bounds.pt", weights_only=False)
+    p41_cache = torch.load(results_dir / "incomplete_per_profile_bounds.pt", weights_only=False)
 
     X_bench = benchmark["X"].to(dtype=torch.float32)
     c_ref = benchmark["y_pred_shallow"].clone()
@@ -567,8 +567,8 @@ def replot_phase_4_2_from_saved() -> None:
             "rho": float(rho_val) if rho_val is not None else 0.0,
         }
 
-    fig1_path = figures_dir / "phase4_2_unstable_relus_depth.png"
-    fig2_path = figures_dir / "phase4_2_p3_and_isotropic_relus.png"
+    fig1_path = figures_dir / "unstable_relus_depth.png"
+    fig2_path = figures_dir / "p3_and_isotropic_relus.png"
     _plot_depth_and_layerwise(summary, scatter_s3_cache, fig1_path)
     _plot_isotropic_and_multiproperty(summary, fig2_path)
     print(f"Regenerated figure 1: {fig1_path.relative_to(PROJECT_ROOT)}")
@@ -576,10 +576,10 @@ def replot_phase_4_2_from_saved() -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run Microphase 4.2 ReLU diagnostics.")
-    parser.add_argument("--replot", action="store_true", help="Regenerate Phase 4.2 figures from saved results.")
+    parser = argparse.ArgumentParser(description="Run ReLU stability and relaxation diagnostics.")
+    parser.add_argument("--replot", action="store_true", help="Regenerate ReLU diagnostics figures from saved results.")
     args = parser.parse_args()
     if args.replot:
-        replot_phase_4_2_from_saved()
+        replot_relu_diagnostics_from_saved()
     else:
-        run_microphase_4_2()
+        run_relu_diagnostics()

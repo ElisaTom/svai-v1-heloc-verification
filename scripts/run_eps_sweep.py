@@ -197,7 +197,7 @@ def _summarize_raw_feature_deltas(
     return per_feature
 
 
-def run_microphase_3_2() -> None:
+def run_eps_sweep() -> None:
     data_dir = PROJECT_ROOT / "data"
     models_dir = PROJECT_ROOT / "models"
     results_dir = PROJECT_ROOT / "output" / "results"
@@ -337,7 +337,7 @@ def run_microphase_3_2() -> None:
     ]
     data_rng = scaler_params["data_range_"]
 
-    radii_csv_path = results_dir / "phase3_2_benchmark_radii.csv"
+    radii_csv_path = results_dir / "pgd_benchmark_radii.csv"
     csv_cols = [
         "benchmark_id",
         "test_idx",
@@ -407,7 +407,7 @@ def run_microphase_3_2() -> None:
     summary_payload = {
         "margin_note": (
             "mean_unhinged_margin_at_step reflects unhinged PGD (use_hinge=False, early_stop=False) "
-            "and can be used directly as empirical upper bounds (UB) for Phase 4 UB-LB margin gaps."
+            "and can be used directly as empirical upper bounds (UB) for verification UB-LB margin gaps."
         ),
         "per_feature_scale_sweep": {
             "grid": s_grid,
@@ -421,12 +421,12 @@ def run_microphase_3_2() -> None:
             "raw_unit_deltas": iso_raw_deltas,
         },
     }
-    summary_json_path = results_dir / "phase3_2_eps_sweep_summary.json"
+    summary_json_path = results_dir / "pgd_eps_sweep_summary.json"
     with open(summary_json_path, "w", encoding="utf-8") as f:
         json.dump(summary_payload, f, indent=2)
     print(f"Saved sweep summary JSON: {summary_json_path.relative_to(PROJECT_ROOT)}")
 
-    # Plot 2-panel Microphase 3.2 figure (strictly sentence case, no Oxford comma)
+    # Plot 2-panel PGD sweep figure
     fig, axes = plt.subplots(1, 2, figsize=(15.5, 5.8), dpi=300)
 
     # Left panel: cumulative falsification step curves over per-feature scale s
@@ -453,6 +453,7 @@ def run_microphase_3_2() -> None:
     ax_left.set_xlabel("Per-feature perturbation scale s (ordinal features frozen)", fontsize=10)
     ax_left.set_ylabel("Cumulative falsified profiles (%)", fontsize=10)
     ax_left.set_title("Empirical falsification rate across per-feature scale", fontsize=11)
+    ax_left.set_yticks([0, 20, 40, 60, 80, 100])
     ax_left.set_ylim(-3, 126)
     ax_left.grid(True, linestyle=":", alpha=0.55)
     ax_left.legend(loc="upper center", ncol=2, fontsize=7.6, framealpha=0.92)
@@ -508,7 +509,7 @@ def run_microphase_3_2() -> None:
     ax_right.legend(loc="lower right", fontsize=8.2, framealpha=0.92)
 
     plt.tight_layout()
-    fig_path = figures_dir / "phase3_2_eps_sweep.png"
+    fig_path = figures_dir / "pgd_eps_sweep.png"
     plt.savefig(fig_path, dpi=300)
     plt.close()
     print(f"Saved figure: {fig_path.relative_to(PROJECT_ROOT)}")
@@ -565,4 +566,4 @@ def run_microphase_3_2() -> None:
 
 
 if __name__ == "__main__":
-    run_microphase_3_2()
+    run_eps_sweep()

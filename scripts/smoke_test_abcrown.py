@@ -199,7 +199,7 @@ def run_onnx_and_vnnlib_smoke_test(device: str) -> bool:
         import onnx2pytorch
 
         onnx_model = onnx.load(str(onnx_path))
-        converted = onnx2pytorch.ConvertModel(onnx_model).to(device).eval()
+        converted = onnx2pytorch.ConvertModel(onnx_model, experimental=True).to(device).eval()
         test_x = torch.zeros((2, 23), dtype=torch.float32, device=device)
         with torch.no_grad():
             out = converted(test_x)
@@ -233,8 +233,48 @@ def run_onnx_and_vnnlib_smoke_test(device: str) -> bool:
 
     for label, vpath in vnnlib_files:
         try:
-            parsed = read_vnnlib_fn(str(vpath))
-            print(f"VNN-LIB PASS [{label}] {vpath.name} -> {len(parsed)} spec branch(es)")
+            if "delta0.5" in label:
+                from abcrown import ABCrownSolver, ConfigBuilder, IOConstraints, input_vars, output_vars
+                from src.specifications import parse_vnnlib_box
+
+                try:
+                    read_vnnlib_fn(str(vpath))
+                    print(f"VNN-LIB 1.0 read_vnnlib UNEXPECTED PASS [{label}] {vpath.name}")
+                except AssertionError:
+                    print(
+                        f"VNN-LIB 1.0 read_vnnlib UNSUPPORTED (expected) [{label}] {vpath.name} "
+                        "(affine delta > 0 requires IOConstraints API)"
+                    )
+
+                parsed_box = parse_vnnlib_box(vpath)
+                assert abs(parsed_box["delta"] - 0.5) < 1e-6
+
+                model_chk = load_trained_model(
+                    "mlp_shallow", PROJECT_ROOT / "models" / "mlp_shallow.pt", map_location=device
+                ).to(device)
+                x_v, y_v = input_vars(23), output_vars(2)
+                c_v = int(parsed_box["target_class"])
+                r_v = 1 - c_v
+                lb_v = parsed_box["x_L"].to(device)
+                ub_v = parsed_box["x_U"].to(device)
+                cfg_v = ConfigBuilder.from_defaults().set("general/device", device).set("bab/timeout", 10)
+                solver_v = ABCrownSolver(model_chk, x_v, y_v, config=cfg_v)
+                res_v = solver_v.verify(
+                    constraints=IOConstraints(
+                        input_vars=x_v,
+                        output_vars=y_v,
+                        input_constraint=(x_v >= lb_v) & (x_v <= ub_v),
+                        output_constraint=(y_v[c_v] - y_v[r_v]) > float(parsed_box["delta"]),
+                    )
+                )
+                assert res_v.status in ("verified", "falsified"), f"Unexpected status: {res_v.status}"
+                print(
+                    f"IOConstraints API PASS [{label}] {vpath.name} -> "
+                    f"status={res_v.status} (delta={parsed_box['delta']})"
+                )
+            else:
+                parsed = read_vnnlib_fn(str(vpath))
+                print(f"VNN-LIB 1.0 read_vnnlib PASS [{label}] {vpath.name} -> {len(parsed)} spec branch(es)")
         except Exception:
             all_ok = False
             print(f"FAIL VNN-LIB parse [{label}] {vpath.name}")
@@ -248,7 +288,7 @@ def main() -> int:
     if not has_lirpa or not has_abcrown:
         print(
             "\nSmoke test skipped: install auto_LiRPA and alpha-beta-CROWN 0.8.0 in a Python 3.11 environment "
-            "(GPU machine or Google Colab) before running Phase 4."
+            "(GPU machine or Google Colab) before running verification."
         )
         return 1
 
@@ -257,7 +297,7 @@ def main() -> int:
     ok3 = run_onnx_and_vnnlib_smoke_test(device)
 
     overall = ok1 and ok2 and ok3
-    print("\nOverall Phase 4 smoke test status:", "PASS" if overall else "FAIL")
+    print("\nOverall verification smoke test status:", "PASS" if overall else "FAIL")
     return 0 if overall else 2
 
 

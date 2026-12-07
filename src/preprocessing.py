@@ -512,10 +512,13 @@ def load_and_preprocess_heloc(
         col_max = float(np.max(valid_vals))
 
         if col == "MSinceMostRecentDelq":
+            # -7 means no delinquency on file (mapped to train max); -8 is missing
             imputation_values[col] = {"-7": col_max, "-8": med, "default_median": med}
         elif col == "MSinceMostRecentInqexcl7days":
+            # -8 means no historical inquiries (mapped to train max); -7 means <=7 days
             imputation_values[col] = {"-7": med, "-8": col_max, "default_median": med}
         elif col == "NetFractionInstallBurden":
+            # -8 means zero burden only when NumInstallTradesWBalance is also -8
             imputation_values[col] = {
                 "-7": med,
                 "-8_no_install": 0.0,
@@ -525,6 +528,7 @@ def load_and_preprocess_heloc(
         elif col == "NumInstallTradesWBalance":
             imputation_values[col] = {"-7": med, "-8": 0.0, "default_median": med}
         elif col == "MaxDelq2PublicRecLast12M":
+            # code 9 ("unknown/no such value") maps to 7 ("current and never delinquent")
             imputation_values[col] = {"-7": med, "-8": med, "9": 7.0, "default_median": med}
         else:
             imputation_values[col] = {"-7": med, "-8": med, "default_median": med}

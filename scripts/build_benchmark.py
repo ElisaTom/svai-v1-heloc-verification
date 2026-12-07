@@ -132,7 +132,7 @@ def run_benchmark_construction() -> None:
     print(f"Saved benchmark summary statistics: {summary_json_path.relative_to(PROJECT_ROOT)}")
 
     # Plot 1: Margin Concordance & Strata Distribution
-    print("Generating Figure: phase2_benchmark_margins.png...")
+    print("Generating Figure: benchmark_margins.png...")
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.5), dpi=300)
 
     palette = {
@@ -223,13 +223,13 @@ def run_benchmark_construction() -> None:
     ax_right.legend(loc="upper right", fontsize=8.5, framealpha=0.9)
 
     plt.tight_layout()
-    margins_fig_path = figures_dir / "phase2_benchmark_margins.png"
+    margins_fig_path = figures_dir / "benchmark_margins.png"
     plt.savefig(margins_fig_path, dpi=300)
     plt.close()
     print(f"Saved margin plot: {margins_fig_path.relative_to(PROJECT_ROOT)}")
 
     # Plot 2: Financial Profiles Across Strata
-    print("Generating Figure: phase2_benchmark_financial_profiles.png...")
+    print("Generating Figure: benchmark_financial_profiles.png...")
     fig, axes = plt.subplots(1, 3, figsize=(16, 5), dpi=300)
 
     key_features = [
@@ -272,12 +272,12 @@ def run_benchmark_construction() -> None:
 
     plt.suptitle("Domain financial profiles across benchmark strata", fontsize=12, y=1.02)
     plt.tight_layout()
-    profiles_fig_path = figures_dir / "phase2_benchmark_financial_profiles.png"
+    profiles_fig_path = figures_dir / "benchmark_financial_profiles.png"
     plt.savefig(profiles_fig_path, dpi=300, bbox_inches="tight")
     plt.close()
     print(f"Saved financial profile plot: {profiles_fig_path.relative_to(PROJECT_ROOT)}")
 
-    print("\nMicrophase 2.1 benchmark construction completed successfully.")
+    print("\nBenchmark construction completed successfully.")
 
 
 if __name__ == "__main__":

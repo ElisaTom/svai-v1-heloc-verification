@@ -423,7 +423,7 @@ def run_cascade_verification(
     bab_called = 0
 
     for i in range(n):
-        # Stage 1: skip BaB when Phase 4.1 PGD already falsified the instance
+        # Stage 1: skip BaB when PGD already falsified the instance
         if bool(pgd_f[i].item()):
             results.append(
                 AbCrownInstanceResult(
@@ -441,7 +441,7 @@ def run_cascade_verification(
                     alpha_lb=float(a_lb[i].item()),
                 )
             )
-        # Stage 2: skip BaB when Phase 4.1 alpha-CROWN already proved margin > delta
+        # Stage 2: skip BaB when alpha-CROWN already proved margin > delta
         elif bool(a_ver[i].item()):
             results.append(
                 AbCrownInstanceResult(

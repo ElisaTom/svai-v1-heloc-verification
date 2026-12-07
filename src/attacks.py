@@ -193,6 +193,7 @@ def fgsm_attack(
     else:
         raise ValueError(f"Unknown FGSM objective '{objective}'. Expected 'margin' or 'ce'")
 
+    # Use full box width so asymmetric intervals (P2b, P3) step cleanly to the opposite face
     full_width = ub - lb
     x_adv = torch.min(torch.max(x0_d + direction * full_width, lb), ub).detach()
 
@@ -309,6 +310,7 @@ def pgd_falsify(
             broke_early = True
             break
 
+        # Hinge clamp stops already-falsified restarts from dominating batch gradients
         loss = margin.clamp(min=delta_f - 1e-5).sum() if use_hinge else margin.sum()
         grad_x = torch.autograd.grad(loss, x_adv)[0]
 
@@ -317,6 +319,7 @@ def pgd_falsify(
         alpha_vec = alpha_vec * float(decay)
         steps_executed = t + 1
 
+    # Evaluate final post-step iterate when loop completes without early stop
     if not broke_early:
         with torch.no_grad():
             final_margin = margin_fn(model(x_adv.detach()), y_r).detach()
@@ -656,7 +659,7 @@ def first_falsifying_eps(
 
     never_mask = torch.isinf(first_budget)
     if bool(never_mask.any().item()):
-        first_margin[never_mask] = margins_by_budget[-1, never_mask]
+        first_margin[never_mask] = clean_margin[never_mask]
 
     first_eta = (first_x_adv - x0_ref).detach()
     elapsed = time.perf_counter() - t0

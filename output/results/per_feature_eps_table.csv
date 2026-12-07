@@ -8,8 +8,8 @@ NumTrades60Ever2DerogPubRec,5,count,historical_immutable,False,0.0,17.0,17.0,1.0
 NumTrades90Ever2DerogPubRec,6,count,historical_immutable,False,0.0,16.0,16.0,1.0,1 trade 90+ days past due,0.0625,1.0,2.0,3.0,0.0625,0.125,0.1875,0.16,0.32,0.8,1.6
 PercentTradesNeverDelq,7,percentage,historical_immutable,False,0.0,100.0,100.0,2.0,2 percentage points of non-delinquent trades,0.02,2.0,4.0,6.0,0.02,0.04,0.06,1.0,2.0,5.0,10.0
 MSinceMostRecentDelq,8,months,monotonic_aging,False,0.0,83.0,83.0,3.0,3 months since most recent delinquency,0.036145,3.0,6.0,9.0,0.036145,0.072289,0.108434,0.83,1.66,4.15,8.3
-MaxDelq2PublicRecLast12M,9,ordinal_code,historical_immutable,True,0.0,7.0,7.0,1.0,1 ordinal delinquency rating step,0.142857,1.0,2.0,3.0,0.142857,0.285714,0.428571,0.07,0.14,0.35,0.7
-MaxDelqEver,10,ordinal_code,historical_immutable,True,2.0,8.0,6.0,1.0,1 ordinal delinquency rating step,0.166667,1.0,2.0,3.0,0.166667,0.333333,0.5,0.06,0.12,0.3,0.6
+MaxDelq2PublicRecLast12M,9,ordinal_code,historical_immutable,True,0.0,7.0,7.0,0.0,1 ordinal delinquency rating step,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.07,0.14,0.35,0.7
+MaxDelqEver,10,ordinal_code,historical_immutable,True,2.0,8.0,6.0,0.0,1 ordinal delinquency rating step,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.06,0.12,0.3,0.6
 NumTotalTrades,11,count,historical_slow,False,0.0,100.0,100.0,1.0,1 total trade account,0.01,1.0,2.0,3.0,0.01,0.02,0.03,1.0,2.0,5.0,10.0
 NumTradesOpeninLast12M,12,count,historical_slow,False,0.0,19.0,19.0,1.0,1 trade opened in last 12 months,0.052632,1.0,2.0,3.0,0.052632,0.105263,0.157895,0.19,0.38,0.95,1.9
 PercentInstallTrades,13,percentage,short_term_mutable,False,0.0,100.0,100.0,2.0,2 percentage points of installment trades,0.02,2.0,4.0,6.0,0.02,0.04,0.06,1.0,2.0,5.0,10.0

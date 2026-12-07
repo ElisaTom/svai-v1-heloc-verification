@@ -32,6 +32,7 @@ ENV/
 # PyTorch and ONNX cache/temp
 *.pt.tmp
 *.onnx.tmp
+*.compiled
 
 # OS files
 .DS_Store

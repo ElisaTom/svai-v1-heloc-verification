@@ -43,7 +43,7 @@ for pkg in optional_verification_pkgs:
 if missing_optional:
     print(
         f"Note: {', '.join(missing_optional)} not installed in this Python {sys.version.split()[0]} environment. "
-        "Phase 4 incomplete/complete verification runs require Python 3.11 with auto_LiRPA and alpha-beta-CROWN 0.8.0 (GPU machine or Colab)."
+        "Incomplete and complete verification runs require Python 3.11 with auto_LiRPA and alpha-beta-CROWN 0.8.0 (GPU machine or Colab)."
     )
 
 print("\nAll good. Environment is ready.")

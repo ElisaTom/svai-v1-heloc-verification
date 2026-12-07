@@ -8,6 +8,7 @@
     "raw_max": 94.0,
     "raw_range": 61.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 credit score point",
     "eps_norm_at_scale_1": 0.016393,
     "per_feature_raw_delta_by_scale": {
@@ -36,6 +37,7 @@
     "raw_max": 803.0,
     "raw_range": 801.0,
     "delta_raw_unit": 12.0,
+    "nominal_delta_raw_unit": 12.0,
     "step_rationale": "12 months (1 year of credit history)",
     "eps_norm_at_scale_1": 0.014981,
     "per_feature_raw_delta_by_scale": {
@@ -64,6 +66,7 @@
     "raw_max": 227.0,
     "raw_range": 227.0,
     "delta_raw_unit": 3.0,
+    "nominal_delta_raw_unit": 3.0,
     "step_rationale": "3 months (1 quarter)",
     "eps_norm_at_scale_1": 0.013216,
     "per_feature_raw_delta_by_scale": {
@@ -92,6 +95,7 @@
     "raw_max": 322.0,
     "raw_range": 318.0,
     "delta_raw_unit": 6.0,
+    "nominal_delta_raw_unit": 6.0,
     "step_rationale": "6 months (half-year average account age)",
     "eps_norm_at_scale_1": 0.018868,
     "per_feature_raw_delta_by_scale": {
@@ -120,6 +124,7 @@
     "raw_max": 78.0,
     "raw_range": 78.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 satisfactory trade account",
     "eps_norm_at_scale_1": 0.012821,
     "per_feature_raw_delta_by_scale": {
@@ -148,6 +153,7 @@
     "raw_max": 17.0,
     "raw_range": 17.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 trade 60+ days past due",
     "eps_norm_at_scale_1": 0.058824,
     "per_feature_raw_delta_by_scale": {
@@ -176,6 +182,7 @@
     "raw_max": 16.0,
     "raw_range": 16.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 trade 90+ days past due",
     "eps_norm_at_scale_1": 0.0625,
     "per_feature_raw_delta_by_scale": {
@@ -204,6 +211,7 @@
     "raw_max": 100.0,
     "raw_range": 100.0,
     "delta_raw_unit": 2.0,
+    "nominal_delta_raw_unit": 2.0,
     "step_rationale": "2 percentage points of non-delinquent trades",
     "eps_norm_at_scale_1": 0.02,
     "per_feature_raw_delta_by_scale": {
@@ -232,6 +240,7 @@
     "raw_max": 83.0,
     "raw_range": 83.0,
     "delta_raw_unit": 3.0,
+    "nominal_delta_raw_unit": 3.0,
     "step_rationale": "3 months since most recent delinquency",
     "eps_norm_at_scale_1": 0.036145,
     "per_feature_raw_delta_by_scale": {
@@ -259,18 +268,19 @@
     "raw_min": 0.0,
     "raw_max": 7.0,
     "raw_range": 7.0,
-    "delta_raw_unit": 1.0,
+    "delta_raw_unit": 0.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 ordinal delinquency rating step",
-    "eps_norm_at_scale_1": 0.142857,
+    "eps_norm_at_scale_1": 0.0,
     "per_feature_raw_delta_by_scale": {
-      "1.0": 1.0,
-      "2.0": 2.0,
-      "3.0": 3.0
+      "1.0": 0.0,
+      "2.0": 0.0,
+      "3.0": 0.0
     },
     "per_feature_norm_eps_by_scale": {
-      "1.0": 0.142857,
-      "2.0": 0.285714,
-      "3.0": 0.428571
+      "1.0": 0.0,
+      "2.0": 0.0,
+      "3.0": 0.0
     },
     "isotropic_raw_delta_by_eps": {
       "0.01": 0.07,
@@ -287,18 +297,19 @@
     "raw_min": 2.0,
     "raw_max": 8.0,
     "raw_range": 6.0,
-    "delta_raw_unit": 1.0,
+    "delta_raw_unit": 0.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 ordinal delinquency rating step",
-    "eps_norm_at_scale_1": 0.166667,
+    "eps_norm_at_scale_1": 0.0,
     "per_feature_raw_delta_by_scale": {
-      "1.0": 1.0,
-      "2.0": 2.0,
-      "3.0": 3.0
+      "1.0": 0.0,
+      "2.0": 0.0,
+      "3.0": 0.0
     },
     "per_feature_norm_eps_by_scale": {
-      "1.0": 0.166667,
-      "2.0": 0.333333,
-      "3.0": 0.5
+      "1.0": 0.0,
+      "2.0": 0.0,
+      "3.0": 0.0
     },
     "isotropic_raw_delta_by_eps": {
       "0.01": 0.06,
@@ -316,6 +327,7 @@
     "raw_max": 100.0,
     "raw_range": 100.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 total trade account",
     "eps_norm_at_scale_1": 0.01,
     "per_feature_raw_delta_by_scale": {
@@ -344,6 +356,7 @@
     "raw_max": 19.0,
     "raw_range": 19.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 trade opened in last 12 months",
     "eps_norm_at_scale_1": 0.052632,
     "per_feature_raw_delta_by_scale": {
@@ -372,6 +385,7 @@
     "raw_max": 100.0,
     "raw_range": 100.0,
     "delta_raw_unit": 2.0,
+    "nominal_delta_raw_unit": 2.0,
     "step_rationale": "2 percentage points of installment trades",
     "eps_norm_at_scale_1": 0.02,
     "per_feature_raw_delta_by_scale": {
@@ -400,6 +414,7 @@
     "raw_max": 24.0,
     "raw_range": 24.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 month since most recent inquiry",
     "eps_norm_at_scale_1": 0.041667,
     "per_feature_raw_delta_by_scale": {
@@ -428,6 +443,7 @@
     "raw_max": 29.0,
     "raw_range": 29.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 credit inquiry in last 6 months",
     "eps_norm_at_scale_1": 0.034483,
     "per_feature_raw_delta_by_scale": {
@@ -456,6 +472,7 @@
     "raw_max": 29.0,
     "raw_range": 29.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 credit inquiry in last 6 months excl. 7 days",
     "eps_norm_at_scale_1": 0.034483,
     "per_feature_raw_delta_by_scale": {
@@ -484,6 +501,7 @@
     "raw_max": 131.0,
     "raw_range": 131.0,
     "delta_raw_unit": 3.0,
+    "nominal_delta_raw_unit": 3.0,
     "step_rationale": "3 percentage points of revolving utilization",
     "eps_norm_at_scale_1": 0.022901,
     "per_feature_raw_delta_by_scale": {
@@ -512,6 +530,7 @@
     "raw_max": 471.0,
     "raw_range": 471.0,
     "delta_raw_unit": 5.0,
+    "nominal_delta_raw_unit": 5.0,
     "step_rationale": "5 percentage points of installment utilization",
     "eps_norm_at_scale_1": 0.010616,
     "per_feature_raw_delta_by_scale": {
@@ -540,6 +559,7 @@
     "raw_max": 32.0,
     "raw_range": 32.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 revolving trade with active balance",
     "eps_norm_at_scale_1": 0.03125,
     "per_feature_raw_delta_by_scale": {
@@ -568,6 +588,7 @@
     "raw_max": 23.0,
     "raw_range": 23.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 installment trade with active balance",
     "eps_norm_at_scale_1": 0.043478,
     "per_feature_raw_delta_by_scale": {
@@ -596,6 +617,7 @@
     "raw_max": 18.0,
     "raw_range": 18.0,
     "delta_raw_unit": 1.0,
+    "nominal_delta_raw_unit": 1.0,
     "step_rationale": "1 high-utilization bankcard/national trade",
     "eps_norm_at_scale_1": 0.055556,
     "per_feature_raw_delta_by_scale": {
@@ -624,6 +646,7 @@
     "raw_max": 100.0,
     "raw_range": 100.0,
     "delta_raw_unit": 2.0,
+    "nominal_delta_raw_unit": 2.0,
     "step_rationale": "2 percentage points of trades with active balance",
     "eps_norm_at_scale_1": 0.02,
     "per_feature_raw_delta_by_scale": {

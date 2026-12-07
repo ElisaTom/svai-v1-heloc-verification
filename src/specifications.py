@@ -10,11 +10,11 @@ NUM_CLASSES = 2
 
 DEFAULT_MUTABLE_INDICES_P2 = [13, 15, 16, 17, 18, 19, 20, 21, 22]
 
-HIGH_RISK_CORE_RAW_BOUNDS = {
+HIGH_RISK_CORE_RAW_BOUNDS: dict[int, tuple[float, float | None]] = {
     0: (33.0, 55.0),
     7: (0.0, 75.0),
     9: (0.0, 4.0),
-    17: (60.0, 131.0),
+    17: (60.0, None),
 }
 
 
@@ -54,6 +54,7 @@ def build_margin_spec_matrix(
         raise ValueError(f"Only binary classification is supported, got {num_classes} classes")
     c = target_class.long().view(-1)
     n = c.shape[0]
+    # Fused linear spec lets auto_LiRPA cancel shared terms before bound concretization
     C = torch.zeros((n, 1, num_classes), dtype=torch.float32, device=c.device)
     row_idx = torch.arange(n, device=c.device)
     C[row_idx, 0, c] = 1.0
@@ -143,13 +144,15 @@ def build_per_feature_correspondence_table(
 
     for idx, feat_name in enumerate(feature_names):
         feat_meta = domain_meta["features"][feat_name]
+        is_frozen = feat_meta.get("unit") == "ordinal_code"
         raw_min = float(scaler_params["data_min_"][idx])
         raw_max = float(scaler_params["data_max_"][idx])
         raw_range = float(scaler_params["data_range_"][idx])
-        delta_raw = float(feat_meta["delta_raw_unit"])
-        eps_s1 = (delta_raw / raw_range) if raw_range > 0.0 else 0.0
+        nominal_delta_raw = float(feat_meta["delta_raw_unit"])
+        eff_delta_raw = 0.0 if is_frozen else nominal_delta_raw
+        eps_s1 = (eff_delta_raw / raw_range) if raw_range > 0.0 else 0.0
 
-        per_feature_raw_delta = {str(float(s)): round(float(s) * delta_raw, 4) for s in scales}
+        per_feature_raw_delta = {str(float(s)): round(float(s) * eff_delta_raw, 4) for s in scales}
         per_feature_norm_eps = {str(float(s)): round(float(s) * eps_s1, 6) for s in scales}
         isotropic_raw_delta = {str(float(eps)): round(float(eps) * raw_range, 4) for eps in isotropic_eps_grid}
 
@@ -157,11 +160,12 @@ def build_per_feature_correspondence_table(
             "index": int(idx),
             "unit": feat_meta["unit"],
             "mutability": feat_meta["mutability"],
-            "frozen_in_p1_per_feature": feat_meta.get("unit") == "ordinal_code",
+            "frozen_in_p1_per_feature": is_frozen,
             "raw_min": raw_min,
             "raw_max": raw_max,
             "raw_range": raw_range,
-            "delta_raw_unit": delta_raw,
+            "delta_raw_unit": eff_delta_raw,
+            "nominal_delta_raw_unit": nominal_delta_raw,
             "step_rationale": feat_meta["step_rationale"],
             "eps_norm_at_scale_1": round(eps_s1, 6),
             "per_feature_raw_delta_by_scale": per_feature_raw_delta,
@@ -390,8 +394,13 @@ def build_p3_high_risk_region(
     if X_train.shape[1] != INPUT_DIM or X_train_raw.shape[1] != INPUT_DIM:
         raise ValueError("Expected 23-dimensional HELOC training tensors")
 
-    core_bounds = HIGH_RISK_CORE_RAW_BOUNDS
+    # Derive upper bound of NetFractionRevolvingBurden (idx 17) from train scaler max (=1.0 normalized)
+    core_bounds: dict[int, tuple[float, float]] = {}
+    for idx, (raw_lo, raw_hi) in HIGH_RISK_CORE_RAW_BOUNDS.items():
+        hi_val = float(scaler_params["data_max_"][idx]) if raw_hi is None else float(raw_hi)
+        core_bounds[idx] = (float(raw_lo), hi_val)
 
+    # Quantiles on non-core coordinates come strictly from X_train to avoid test leakage
     hr_mask = torch.ones(X_train_raw.shape[0], dtype=torch.bool, device=X_train_raw.device)
     for idx, (raw_lo, raw_hi) in core_bounds.items():
         hr_mask = hr_mask & (X_train_raw[:, idx] >= raw_lo) & (X_train_raw[:, idx] <= raw_hi)
@@ -456,6 +465,14 @@ def build_p3_high_risk_region(
     )
 
 
+def _format_vnnlib_real(val: float) -> str:
+    """Format a float with full IEEE-754 float64 precision for exact round-trip."""
+    s = f"{float(val):.17g}"
+    if "." not in s and "e" not in s and "E" not in s:
+        s += ".0"
+    return s
+
+
 def export_vnnlib_single(
     x_L: torch.Tensor,
     x_U: torch.Tensor,
@@ -464,7 +481,7 @@ def export_vnnlib_single(
     delta: float = 0.0,
     comment: str | None = None,
 ) -> Path:
-    """Export one box specification and negated post-condition to VNN-LIB 1.0 format."""
+    """Export one box specification to VNN-LIB 1.0 (delta=0) or archival SMT-LIB2 (delta>0, verified via IOConstraints)."""
     lb = x_L.detach().cpu().view(-1).to(dtype=torch.float64).numpy()
     ub = x_U.detach().cpu().view(-1).to(dtype=torch.float64).numpy()
     if lb.shape[0] != INPUT_DIM or ub.shape[0] != INPUT_DIM:
@@ -484,7 +501,7 @@ def export_vnnlib_single(
         for line in comment.splitlines():
             lines.append(f"; {line}")
     else:
-        lines.append(f"; VNN-LIB 1.0 specification (target_class={c}, delta={delta:.9f})")
+        lines.append(f"; VNN-LIB 1.0 specification (target_class={c}, delta={_format_vnnlib_real(delta)})")
 
     lines.append("")
     for i in range(INPUT_DIM):
@@ -499,19 +516,26 @@ def export_vnnlib_single(
         lo_val = float(lb[i])
         hi_val = float(ub[i])
         assert lo_val <= hi_val, f"Invalid input bounds at index {i}: {lo_val} > {hi_val}"
-        lo_str = f"{lo_val:.9f}"
-        hi_str = f"{hi_val:.9f}"
+        lo_str = _format_vnnlib_real(lo_val)
+        hi_str = _format_vnnlib_real(hi_val)
+        assert float(lo_str) <= lo_val and float(hi_str) >= hi_val, (
+            f"Formatted bounds tightened box at index {i}"
+        )
         assert float(lo_str) <= float(hi_str), f"Formatted bounds inverted at index {i}"
         lines.append(f"(assert (>= X_{i} {lo_str}))")
         lines.append(f"(assert (<= X_{i} {hi_str}))")
 
     lines.append("")
-    lines.append("; Unsafe output region (negation of post-condition)")
+    lines.append("; Unsafe output region (negation of post-condition: unsat => safe, sat => cex)")
     rival = 1 - c
     if delta == 0.0:
         lines.append(f"(assert (>= Y_{rival} Y_{c}))")
     else:
-        lines.append(f"(assert (<= (- Y_{c} Y_{rival}) {float(delta):.9f}))")
+        lines.append(
+            "; Note: affine margin offset delta > 0 is outside read_vnnlib VNN-LIB 1.0 two-token syntax; "
+            "verify via ABCrownSolver IOConstraints API"
+        )
+        lines.append(f"(assert (<= (- Y_{c} Y_{rival}) {_format_vnnlib_real(delta)}))")
 
     out_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out_file
@@ -567,8 +591,8 @@ def parse_vnnlib_box(vnnlib_path: str | Path) -> dict[str, Any]:
     lb = torch.full((INPUT_DIM,), float("-inf"), dtype=torch.float64)
     ub = torch.full((INPUT_DIM,), float("inf"), dtype=torch.float64)
 
-    ge_pattern = re.compile(r"\(assert\s+\(>=\s+X_(\d+)\s+([-+]?\d+(?:\.\d+)?)\)\)")
-    le_pattern = re.compile(r"\(assert\s+\(<=\s+X_(\d+)\s+([-+]?\d+(?:\.\d+)?)\)\)")
+    ge_pattern = re.compile(r"\(assert\s+\(>=\s+X_(\d+)\s+([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\)\)")
+    le_pattern = re.compile(r"\(assert\s+\(<=\s+X_(\d+)\s+([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\)\)")
 
     for idx_str, val_str in ge_pattern.findall(text):
         lb[int(idx_str)] = float(val_str)
@@ -580,7 +604,7 @@ def parse_vnnlib_box(vnnlib_path: str | Path) -> dict[str, Any]:
 
     out_ge_pattern = re.compile(r"\(assert\s+\(>=\s+Y_(\d+)\s+Y_(\d+)\)\)")
     out_delta_pattern = re.compile(
-        r"\(assert\s+\(<=\s+\(-\s+Y_(\d+)\s+Y_(\d+)\)\s+([-+]?\d+(?:\.\d+)?)\)\)"
+        r"\(assert\s+\(<=\s+\(-\s+Y_(\d+)\s+Y_(\d+)\)\s+([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\)\)"
     )
 
     match_ge = out_ge_pattern.search(text)

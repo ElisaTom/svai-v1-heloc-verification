@@ -1,3 +1,4 @@
+import argparse
 import copy
 import json
 from pathlib import Path
@@ -30,6 +31,7 @@ from src.models import (
     count_parameters,
     count_relu_units,
     export_model_onnx,
+    load_trained_model,
     verify_onnx_equivalence,
 )
 
@@ -264,6 +266,10 @@ def plot_margin_distributions(test_results: dict, y_test: torch.Tensor, out_path
         ax.grid(True, alpha=0.25)
         ax.legend(fontsize=8, loc="upper right")
 
+    y_top = max(ax.get_ylim()[1] for ax in axes)
+    for ax in axes:
+        ax.set_ylim(0, y_top * 1.18)
+
     axes[0].set_ylabel("Number of test profiles")
     fig.savefig(out_path, dpi=300)
     plt.close(fig)
@@ -384,14 +390,42 @@ def main() -> None:
         json.dump(summary, f, indent=2)
     print(f"Saved training summary to {summary_path}")
 
-    curves_path = figures_dir / "phase1_training_curves.png"
+    curves_path = figures_dir / "training_curves.png"
     plot_training_curves(histories, best_epochs, curves_path)
     print(f"Saved training curves to {curves_path}")
 
-    margins_path = figures_dir / "phase1_margin_distributions.png"
+    margins_path = figures_dir / "margin_distributions.png"
     plot_margin_distributions(test_results, y_test, margins_path)
     print(f"Saved margin distributions to {margins_path}")
 
 
+def replot_margin_distributions() -> None:
+    """Regenerate margin_distributions.png from saved model checkpoints and test split."""
+    data_dir = PROJECT_ROOT / "data"
+    models_dir = PROJECT_ROOT / "models"
+    figures_dir = PROJECT_ROOT / "output" / "figures"
+
+    X_test = torch.load(data_dir / "X_test.pt", weights_only=True)
+    y_test = torch.load(data_dir / "y_test.pt", weights_only=True)
+    test_results = {}
+    for model_name in ["mlp_shallow", "mlp_deep"]:
+        model = load_trained_model(model_name, models_dir / f"{model_name}.pt", map_location="cpu")
+        test_results[model_name] = evaluate_model(model, X_test, y_test)
+
+    margins_path = figures_dir / "margin_distributions.png"
+    plot_margin_distributions(test_results, y_test, margins_path)
+    print(f"Regenerated margin distributions to {margins_path}")
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Train HELOC MLP models.")
+    parser.add_argument(
+        "--replot-margins",
+        action="store_true",
+        help="Regenerate margin_distributions.png from saved checkpoints.",
+    )
+    args = parser.parse_args()
+    if args.replot_margins:
+        replot_margin_distributions()
+    else:
+        main()

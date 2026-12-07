@@ -196,7 +196,7 @@ def _to_raw_vector(x_norm: torch.Tensor, scaler_params: dict[str, Any]) -> list[
     return [round(float(v), 4) for v in raw.tolist()]
 
 
-def run_microphase_3_1() -> None:
+def run_attacks() -> None:
     data_dir = PROJECT_ROOT / "data"
     models_dir = PROJECT_ROOT / "models"
     results_dir = PROJECT_ROOT / "output" / "results"
@@ -253,6 +253,7 @@ def run_microphase_3_1() -> None:
     print("\n[Section B] Running attack comparison table on benchmark_100...")
     eps_pf_s1 = build_per_feature_eps_vector(domain_meta, scaler_params, scale=1.0, freeze_ordinal=True)
     eps_pf_s2 = build_per_feature_eps_vector(domain_meta, scaler_params, scale=2.0, freeze_ordinal=True)
+    eps_pf_s3 = build_per_feature_eps_vector(domain_meta, scaler_params, scale=3.0, freeze_ordinal=True)
 
     budgets: list[dict[str, Any]] = [
         {
@@ -268,6 +269,12 @@ def run_microphase_3_1() -> None:
             "frozen_indices": ordinal_indices,
         },
         {
+            "budget_id": "p1_pf_s3",
+            "label": "P1 per-feature (s=3.0)",
+            "spec": build_p1_local_robustness(X_bench, c_ref, eps=eps_pf_s3, delta=0.0, scale_factor=3.0),
+            "frozen_indices": ordinal_indices,
+        },
+        {
             "budget_id": "p1_iso_002",
             "label": "P1 isotropic (eps=0.02)",
             "spec": build_p1_local_robustness(X_bench, c_ref, eps=0.02, delta=0.0),
@@ -277,6 +284,12 @@ def run_microphase_3_1() -> None:
             "budget_id": "p1_iso_005",
             "label": "P1 isotropic (eps=0.05)",
             "spec": build_p1_local_robustness(X_bench, c_ref, eps=0.05, delta=0.0),
+            "frozen_indices": None,
+        },
+        {
+            "budget_id": "p1_iso_010",
+            "label": "P1 isotropic (eps=0.10)",
+            "spec": build_p1_local_robustness(X_bench, c_ref, eps=0.10, delta=0.0),
             "frozen_indices": None,
         },
         {
@@ -525,7 +538,7 @@ def run_microphase_3_1() -> None:
     print("All three gradient masking sanity checks passed.")
 
     # Save Section B + Check 2 comparison CSV
-    csv_path = results_dir / "phase3_1_attack_comparison.csv"
+    csv_path = results_dir / "attack_comparison.csv"
     csv_fields = [
         "budget_id",
         "budget_label",
@@ -736,7 +749,7 @@ def run_microphase_3_1() -> None:
             "verification_diag": diag_p2b,
         }
 
-    # P3 (high-risk region boxes, B=1 with 100 restarts)
+    # P3 (high-risk region boxes, B=1 with 100 steps and 100 restarts)
     for p3_name, p3_spec in p3_specs.items():
         multi_prop_summary[p3_name] = {}
         for model_name, model in models.items():
@@ -749,7 +762,7 @@ def run_microphase_3_1() -> None:
                 p3_spec.target_class,
                 delta=p3_spec.delta,
             )
-            res_p3 = pgd_falsify_spec(model, p3_spec, steps=50, restarts=100, use_hinge=False, early_stop=False, seed=0)
+            res_p3 = pgd_falsify_spec(model, p3_spec, steps=100, restarts=100, use_hinge=False, early_stop=False, seed=0)
             diag_p3 = verify_attack_result(
                 model,
                 res_p3,
@@ -781,7 +794,7 @@ def run_microphase_3_1() -> None:
         "section_d_monotonicity": monotonicity,
         "section_e_multi_property": multi_prop_summary,
     }
-    summary_json_path = results_dir / "phase3_1_attacks_summary.json"
+    summary_json_path = results_dir / "attacks_summary.json"
     with open(summary_json_path, "w", encoding="utf-8") as f:
         json.dump(summary_payload, f, indent=2)
     print(f"Saved JSON summary: {summary_json_path.relative_to(PROJECT_ROOT)}")
@@ -803,10 +816,10 @@ def run_microphase_3_1() -> None:
     bar_w = 0.19
 
     series_defs = [
-        ("p1_pf_s1", "MLP-Shallow", -1.5 * bar_w, "#1f77b4", "Shallow P1 per-feature (s=1.0)"),
-        ("p1_pf_s1", "MLP-Deep", -0.5 * bar_w, "#6baed6", "Deep P1 per-feature (s=1.0)"),
-        ("p1_iso_015", "MLP-Shallow", 0.5 * bar_w, "#d62728", "Shallow P1 isotropic (eps=0.15)"),
-        ("p1_iso_015", "MLP-Deep", 1.5 * bar_w, "#fc9272", "Deep P1 isotropic (eps=0.15)"),
+        ("p1_pf_s3", "MLP-Shallow", -1.5 * bar_w, "#1f77b4", "Shallow P1 per-feature (s=3.0)"),
+        ("p1_pf_s3", "MLP-Deep", -0.5 * bar_w, "#6baed6", "Deep P1 per-feature (s=3.0)"),
+        ("p1_iso_010", "MLP-Shallow", 0.5 * bar_w, "#d62728", "Shallow P1 isotropic (eps=0.10)"),
+        ("p1_iso_010", "MLP-Deep", 1.5 * bar_w, "#fc9272", "Deep P1 isotropic (eps=0.10)"),
     ]
 
     for b_id, m_name, offset, color, label in series_defs:
@@ -827,7 +840,7 @@ def run_microphase_3_1() -> None:
     ax_left.set_xticklabels([lbl for _, lbl in method_keys], fontsize=8.5)
     ax_left.set_ylabel("Falsification rate (% of 100 profiles)", fontsize=10)
     ax_left.set_title("Falsification rate across attacks and baselines", fontsize=11)
-    ax_left.set_ylim(0, 122)
+    ax_left.set_ylim(0, 112)
     ax_left.grid(True, axis="y", linestyle=":", alpha=0.55)
     ax_left.legend(loc="upper center", ncol=2, fontsize=7.8, framealpha=0.92)
 
@@ -854,7 +867,7 @@ def run_microphase_3_1() -> None:
     ax_right.legend(loc="upper right", fontsize=8.0, framealpha=0.92)
 
     plt.tight_layout()
-    fig_path = figures_dir / "phase3_1_attack_sanity_checks.png"
+    fig_path = figures_dir / "attack_sanity_checks.png"
     plt.savefig(fig_path, dpi=300)
     plt.close()
     print(f"Saved figure: {fig_path.relative_to(PROJECT_ROOT)}")
@@ -907,4 +920,4 @@ def run_microphase_3_1() -> None:
 
 
 if __name__ == "__main__":
-    run_microphase_3_1()
+    run_attacks()

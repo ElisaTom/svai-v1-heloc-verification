@@ -333,7 +333,7 @@ def _plot_multiproperty_and_ablation(
     plt.close(fig)
 
 
-def run_microphase_4_1() -> None:
+def run_incomplete_verification() -> None:
     data_dir = PROJECT_ROOT / "data"
     models_dir = PROJECT_ROOT / "models"
     results_dir = PROJECT_ROOT / "output" / "results"
@@ -342,7 +342,7 @@ def run_microphase_4_1() -> None:
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Running Microphase 4.1 incomplete verification on device: {device}")
+    print(f"Running incomplete verification on device: {device}")
 
     benchmark = load_benchmark(data_dir / "benchmark_100.pt")
     domain_meta, scaler_params = load_domain_and_scaler(data_dir)
@@ -371,7 +371,7 @@ def run_microphase_4_1() -> None:
         "good_correct40": torch.tensor([g == "good_correct" for g in strata_group], dtype=torch.bool),
     }
 
-    # Build Phase 3-aligned grids
+    # Build aligned P1 grids
     s_grid = [1.0, 2.0, 3.0, 4.0, 5.0]
     eps_grid = [0.005, 0.01, 0.015, 0.02, 0.03, 0.04, 0.05, 0.075, 0.10, 0.15]
 
@@ -385,7 +385,7 @@ def run_microphase_4_1() -> None:
         for eps_val in eps_grid
     ]
 
-    # Build multi-property specs matching Phase 3.1
+    # Build multi-property specs
     eps_pf_s1 = build_per_feature_eps_vector(domain_meta, scaler_params, scale=1.0, freeze_ordinal=True)
     eps_pf_p2a_s1 = build_per_feature_eps_vector(
         domain_meta,
@@ -603,7 +603,7 @@ def run_microphase_4_1() -> None:
         saved_tensors["multiproperty"][prop_key] = {"models": {}}
 
         for model_name, model in models.items():
-            # Evaluate PGD on CPU with seed=0 to match Phase 3.2 RNG stream bit-for-bit
+            # Evaluate PGD on CPU with seed=0 to match PGD sweep RNG stream bit-for-bit
             model_cpu = load_trained_model(
                 "mlp_shallow" if model_name == "MLP-Shallow" else "mlp_deep",
                 models_dir / ("mlp_shallow.pt" if model_name == "MLP-Shallow" else "mlp_deep.pt"),
@@ -733,8 +733,8 @@ def run_microphase_4_1() -> None:
                     f"mean_gain={rec['lb_gain_mean']:+.3f}"
                 )
 
-    # Cross-check PGD falsification counts against Phase 3.2 summary JSON
-    p32_path = results_dir / "phase3_2_eps_sweep_summary.json"
+    # Cross-check PGD falsification counts against PGD sweep summary JSON
+    p32_path = results_dir / "pgd_eps_sweep_summary.json"
     if p32_path.exists():
         with open(p32_path, "r", encoding="utf-8") as f:
             p32 = json.load(f)
@@ -743,39 +743,39 @@ def run_microphase_4_1() -> None:
                 p32_f = int(p32["per_feature_scale_sweep"]["models"][model_name]["curve"][k]["falsified_all100"])
                 p41_f = int(summary["p1_sweeps"]["per_feature_s"]["models"][model_name]["CROWN"]["curve"][k]["falsified_count"])
                 assert p32_f == p41_f, (
-                    f"PGD reproducibility mismatch vs Phase 3.2 on {model_name} s={b_val}: {p41_f} vs {p32_f}"
+                    f"PGD reproducibility mismatch vs PGD sweep on {model_name} s={b_val}: {p41_f} vs {p32_f}"
                 )
             for k, b_val in enumerate(eps_grid):
                 p32_f = int(p32["isotropic_eps_sweep"]["models"][model_name]["curve"][k]["falsified_all100"])
                 p41_f = int(summary["p1_sweeps"]["isotropic_eps"]["models"][model_name]["CROWN"]["curve"][k]["falsified_count"])
                 assert p32_f == p41_f, (
-                    f"PGD reproducibility mismatch vs Phase 3.2 on {model_name} eps={b_val}: {p41_f} vs {p32_f}"
+                    f"PGD reproducibility mismatch vs PGD sweep on {model_name} eps={b_val}: {p41_f} vs {p32_f}"
                 )
         summary["soundness_checks"]["matches_phase3_2_pgd_counts"] = True
-        print("\nCross-check PASS: PGD falsification counts match Phase 3.2 exactly across all grids.")
+        print("\nCross-check PASS: PGD falsification counts match PGD sweep exactly across all grids.")
 
     # Save artifacts
-    json_path = results_dir / "phase4_1_incomplete_summary.json"
+    json_path = results_dir / "incomplete_summary.json"
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    p1_csv_path = results_dir / "phase4_1_p1_sweep_table.csv"
+    p1_csv_path = results_dir / "incomplete_p1_sweep_table.csv"
     with open(p1_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(p1_csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(p1_csv_rows)
 
-    mp_csv_path = results_dir / "phase4_1_multiproperty_table.csv"
+    mp_csv_path = results_dir / "incomplete_multiproperty_table.csv"
     with open(mp_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(mp_csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(mp_csv_rows)
 
-    tensors_path = results_dir / "phase4_1_per_profile_bounds.pt"
+    tensors_path = results_dir / "incomplete_per_profile_bounds.pt"
     torch.save(saved_tensors, tensors_path)
 
-    fig1_path = figures_dir / "phase4_1_incomplete_verification.png"
-    fig2_path = figures_dir / "phase4_1_multiproperty_and_ablation.png"
+    fig1_path = figures_dir / "incomplete_verification.png"
+    fig2_path = figures_dir / "multiproperty_and_ablation.png"
     _plot_p1_sweeps(summary, fig1_path)
     _plot_multiproperty_and_ablation(summary, fig2_path)
 
@@ -791,15 +791,15 @@ def run_microphase_4_1() -> None:
     )
 
 
-def replot_phase_4_1_from_saved() -> None:
-    """Regenerate Phase 4.1 figures from saved phase4_1_incomplete_summary.json."""
+def replot_incomplete_from_saved() -> None:
+    """Regenerate incomplete verification figures from saved incomplete_summary.json."""
     results_dir = PROJECT_ROOT / "output" / "results"
     figures_dir = PROJECT_ROOT / "output" / "figures"
-    with open(results_dir / "phase4_1_incomplete_summary.json", "r", encoding="utf-8") as f:
+    with open(results_dir / "incomplete_summary.json", "r", encoding="utf-8") as f:
         summary = json.load(f)
 
-    fig1_path = figures_dir / "phase4_1_incomplete_verification.png"
-    fig2_path = figures_dir / "phase4_1_multiproperty_and_ablation.png"
+    fig1_path = figures_dir / "incomplete_verification.png"
+    fig2_path = figures_dir / "multiproperty_and_ablation.png"
     _plot_p1_sweeps(summary, fig1_path)
     _plot_multiproperty_and_ablation(summary, fig2_path)
     print(f"Regenerated figure 1: {fig1_path.relative_to(PROJECT_ROOT)}")
@@ -807,10 +807,10 @@ def replot_phase_4_1_from_saved() -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run Microphase 4.1 incomplete verification.")
-    parser.add_argument("--replot", action="store_true", help="Regenerate Phase 4.1 figures from saved JSON.")
+    parser = argparse.ArgumentParser(description="Run incomplete verification (IBP, CROWN-IBP, CROWN, alpha-CROWN).")
+    parser.add_argument("--replot", action="store_true", help="Regenerate incomplete verification figures from saved JSON.")
     args = parser.parse_args()
     if args.replot:
-        replot_phase_4_1_from_saved()
+        replot_incomplete_from_saved()
     else:
-        run_microphase_4_1()
+        run_incomplete_verification()

@@ -325,7 +325,7 @@ def _plot_radii_scatter(
     plt.close(fig)
 
 
-def run_microphase_4_3() -> None:
+def run_complete_verification() -> None:
     data_dir = PROJECT_ROOT / "data"
     models_dir = PROJECT_ROOT / "models"
     results_dir = PROJECT_ROOT / "output" / "results"
@@ -334,14 +334,14 @@ def run_microphase_4_3() -> None:
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Running Microphase 4.3 complete verification (Pezzo B) on device: {device}")
+    print(f"Running complete verification (alpha,beta-CROWN) on device: {device}")
 
     benchmark = load_benchmark(data_dir / "benchmark_100.pt")
     domain_meta, scaler_params = load_domain_and_scaler(data_dir)
     mutable_indices_p2 = [int(i) for i in domain_meta["mutable_indices_p2"]]
     X_train = torch.load(data_dir / "X_train.pt", weights_only=True)
     X_train_raw = torch.load(data_dir / "X_train_raw.pt", weights_only=True)
-    p41_cache = torch.load(results_dir / "phase4_1_per_profile_bounds.pt", weights_only=False)
+    p41_cache = torch.load(results_dir / "incomplete_per_profile_bounds.pt", weights_only=False)
 
     models = {
         "MLP-Shallow": load_trained_model("mlp_shallow", models_dir / "mlp_shallow.pt", map_location=device).to(device),
@@ -615,24 +615,24 @@ def run_microphase_4_3() -> None:
                 }
 
     # Save artifacts
-    json_path = results_dir / "phase4_3_abcrown_summary.json"
+    json_path = results_dir / "abcrown_summary.json"
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    phase_csv_path = results_dir / "phase4_3_phase_diagram_table.csv"
+    phase_csv_path = results_dir / "verification_phase_diagram_table.csv"
     with open(phase_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(phase_csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(phase_csv_rows)
 
-    split_csv_path = results_dir / "phase4_3_split_comparison.csv"
+    split_csv_path = results_dir / "abcrown_split_comparison.csv"
     with open(split_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(split_csv_rows[0].keys()))
         writer.writeheader()
         writer.writerows(split_csv_rows)
 
-    fig1_path = figures_dir / "phase4_3_phase_diagram.png"
-    fig2_path = figures_dir / "phase4_3_certified_vs_pgd_radii.png"
+    fig1_path = figures_dir / "verification_phase_diagram.png"
+    fig2_path = figures_dir / "certified_vs_pgd_radii.png"
     _plot_phase_diagram(summary["p1_complete"], fig1_path)
     _plot_radii_scatter(
         summary["radii_comparison"],
@@ -650,19 +650,19 @@ def run_microphase_4_3() -> None:
 
 
 def recompute_radii_from_saved_summary() -> None:
-    """Recompute radii_comparison metrics and regenerate Phase 4.3 figures from saved results."""
+    """Recompute radii_comparison metrics and regenerate complete-verification figures from saved results."""
     data_dir = PROJECT_ROOT / "data"
     results_dir = PROJECT_ROOT / "output" / "results"
     figures_dir = PROJECT_ROOT / "output" / "figures"
-    json_path = results_dir / "phase4_3_abcrown_summary.json"
-    fig1_path = figures_dir / "phase4_3_phase_diagram.png"
-    fig2_path = figures_dir / "phase4_3_certified_vs_pgd_radii.png"
+    json_path = results_dir / "abcrown_summary.json"
+    fig1_path = figures_dir / "verification_phase_diagram.png"
+    fig2_path = figures_dir / "certified_vs_pgd_radii.png"
 
     benchmark = load_benchmark(data_dir / "benchmark_100.pt")
     boundary_distance = benchmark["boundary_distance"]
     near_mask = torch.tensor([b == "near" for b in boundary_distance], dtype=torch.bool)
     far_mask = torch.tensor([b == "far" for b in boundary_distance], dtype=torch.bool)
-    p41_cache = torch.load(results_dir / "phase4_1_per_profile_bounds.pt", weights_only=False)
+    p41_cache = torch.load(results_dir / "incomplete_per_profile_bounds.pt", weights_only=False)
 
     with open(json_path, "r", encoding="utf-8") as f:
         summary = json.load(f)
@@ -711,14 +711,14 @@ def recompute_radii_from_saved_summary() -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run Microphase 4.3 complete verification.")
+    parser = argparse.ArgumentParser(description="Run alpha,beta-CROWN complete verification.")
     parser.add_argument(
         "--recompute-radii",
         action="store_true",
-        help="Recompute radii_comparison metrics and scatter plot from saved phase4_3_abcrown_summary.json.",
+        help="Recompute radii_comparison metrics and scatter plot from saved abcrown_summary.json.",
     )
     args = parser.parse_args()
     if args.recompute_radii:
         recompute_radii_from_saved_summary()
     else:
-        run_microphase_4_3()
+        run_complete_verification()
