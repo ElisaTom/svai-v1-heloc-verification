@@ -217,7 +217,7 @@ Conversely, the 10 far-from-boundary errors (`wrong_far`, margins `1.34` to `2.8
 
 = 4. Incomplete and complete verification
 
-Incomplete bound propagation (`IBP`, `CROWN-IBP`, `CROWN` and $alpha$-CROWN with 50 iterations, `lr_alpha = 0.25`) is run in `auto_LiRPA`, followed by complete branch-and-bound ($alpha,beta$-CROWN 0.8.0, `relu_split` with `kfsb`, 45 s timeout) on all remaining `unknown` instances on CUDA. All 184 soundness checks pass (`max(LB - PGD UB)` $= 9.76 times 10^(-7)$); the verifier counterexample sanity check (`P3c`) matches PyTorch and ONNX Runtime within $6.0 times 10^(-8)$ and all PGD counterexamples have zero box violations. Median batch runtimes across 100 profiles are 8–11 ms (`IBP`), 20–23 ms (`CROWN-IBP`), 24–52 ms (`CROWN`) and 1.79 s (Shallow) / 5.78 s (Deep) for $alpha$-CROWN.
+Incomplete bound propagation (`IBP`, `CROWN-IBP`, `CROWN` and $alpha$-CROWN with 50 iterations, `lr_alpha = 0.25`; 100 iterations with `fix_interm_bounds = False` on global `P3` boxes) is run in `auto_LiRPA`, followed by complete branch-and-bound ($alpha,beta$-CROWN 0.8.0, `relu_split` with `kfsb`, 45 s timeout) on all remaining `unknown` instances on CUDA. All 184 soundness checks pass (`max(LB - PGD UB)` $= 9.76 times 10^(-7)$); the verifier counterexample sanity check (`P3c`) matches PyTorch and ONNX Runtime within $6.0 times 10^(-8)$ and all PGD counterexamples have zero box violations. Median batch runtimes across 100 profiles are 8–11 ms (`IBP`), 20–23 ms (`CROWN-IBP`), 24–52 ms (`CROWN`) and 1.79 s (Shallow) / 5.78 s (Deep) for $alpha$-CROWN.
 
 #figure(
   placement: bottom,
@@ -311,13 +311,13 @@ Across Figure 1 and Table 3a, `MLP-Deep` underperforms `MLP-Shallow` under `IBP`
 
 == 5.2 Specification fusion ablation and continuous-box limits
 
-Fusing the binary margin $C_c f(x) = f_c (x) - f_(1-c) (x)$ inside `auto_LiRPA` instead of bounding logits separately gives zero verified-count gain (0/100) on `P1a` ($s = 1$ and $epsilon = 0.02$) and negligible mean lower-bound improvement ($<= 4.2 times 10^(-3)$ on `IBP` Deep, $<= 2.3 times 10^(-5)$ on `CROWN`; max per-profile gain $6.7 times 10^(-3)$ and $3.6 times 10^(-4)$), because binary cross-entropy output heads learn nearly opposite weight rows.
+Fusing the binary margin $C_c f(x) = f_c (x) - f_(1-c) (x)$ inside `auto_LiRPA` instead of bounding logits separately gives zero verified-count gain (0/100) on `P1a` ($s = 1$ and $epsilon = 0.02$) and negligible mean lower-bound improvement ($<= 4.2 times 10^(-3)$ on `IBP` Deep, $<= 2.4 times 10^(-5)$ on `CROWN`; max per-profile gain $6.7 times 10^(-3)$ and $3.6 times 10^(-4)$), because binary cross-entropy output heads learn nearly opposite weight rows.
 
 Axis-aligned continuous boxes in $[0, 1]^23$ ignore feature correlations and integer or logical constraints. `P3a` covers only 1 training sample (0 test) and `P3b` covers 8 training and 2 validation samples (0 test), yet both verify `Bad` everywhere. Opening all 19 non-core features in `P3c` creates impossible OOD corners: the PGD counterexamples on both models combine `ExternalRiskEstimate = 55` and `MaxDelq2PublicRecLast12M = 4` with `NumSatisfactoryTrades = 78`, `MSinceOldestTradeOpen = 803` months, `MSinceMostRecentDelq = 83` months, `MaxDelqEver = 8` (never delinquent), `NumInqLast6M = 0 < NumInqLast6Mexcl7days = 29` and `NetFractionInstallBurden = 471%` with `PercentInstallTrades = 0%`.
 
 == 5.3 Conclusions
 
-Formal verification identifies two operational risks for tabular credit models: near-boundary applicants flip under single-point score and utilization shifts, while confident far-from-boundary errors (`wrong_far`) verify just as strongly as correct decisions. At a fixed budget of 128 ReLUs, a deeper narrow network ($[32] times 4$) tightens linear-relaxation bounds over `[64, 64]` when paired with `CROWN` and $alpha$-CROWN rather than `IBP`, though higher depth increases per-call BaB overhead; meaningful global certification requires data-grounded boxes (`P3a/b`) or relational constraints instead of unconstrained hyperrectangles.
+Formal verification identifies two operational risks for tabular credit models: near-boundary applicants flip under single-point score and utilization shifts, while confident far-from-boundary errors (`wrong_far`) verify just as strongly as correct decisions. At a fixed budget of 128 ReLUs, the deeper narrow network ($[32] times 4$) is slightly more robust despite a -0.81 pp lower clean accuracy and tightens linear-relaxation bounds over `[64, 64]` under `CROWN` and $alpha$-CROWN (reducing BaB calls from 45 to 31), whereas `[64, 64]` is easier to verify with `IBP` and incurs lower per-call BaB runtime overhead; meaningful global certification requires data-grounded boxes (`P3a/b`) or relational constraints instead of unconstrained hyperrectangles.
 
 #v(0.35em)
 #line(length: 100%, stroke: 0.4pt + luma(180))

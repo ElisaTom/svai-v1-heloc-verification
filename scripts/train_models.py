@@ -37,6 +37,7 @@ from src.models import (
 
 
 def set_seed(seed: int = 0) -> None:
+    """Fix random seeds for Python, NumPy and PyTorch."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -45,6 +46,7 @@ def set_seed(seed: int = 0) -> None:
 
 
 def _margin_stats(values: np.ndarray) -> dict:
+    """Compute summary quantiles, mean and standard deviation for a margin array."""
     if values.size == 0:
         return {"count": 0}
     return {
@@ -62,6 +64,7 @@ def _margin_stats(values: np.ndarray) -> dict:
 
 
 def evaluate_model(model: nn.Module, X: torch.Tensor, y: torch.Tensor) -> dict:
+    """Compute loss, classification metrics, confusion matrix and margin summaries."""
     model.eval()
     criterion = nn.CrossEntropyLoss()
     with torch.no_grad():
@@ -117,6 +120,7 @@ def train_single_model(
     max_epochs: int = 150,
     patience: int = 20,
 ) -> tuple[nn.Sequential, dict, int]:
+    """Train one MLP with AdamW and early stopping on validation loss."""
     set_seed(seed)
     model = build_model(model_name)
     criterion = nn.CrossEntropyLoss()
@@ -184,6 +188,7 @@ def train_single_model(
 
 
 def plot_training_curves(histories: dict, best_epochs: dict, out_path: Path) -> None:
+    """Save side-by-side training and validation loss and accuracy curves."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4), constrained_layout=True)
 
@@ -222,6 +227,7 @@ def plot_training_curves(histories: dict, best_epochs: dict, out_path: Path) -> 
 
 
 def plot_margin_distributions(test_results: dict, y_test: torch.Tensor, out_path: Path) -> None:
+    """Plot test-set classification margin histograms for both trained models."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4), sharey=True, constrained_layout=True)
 
@@ -276,6 +282,7 @@ def plot_margin_distributions(test_results: dict, y_test: torch.Tensor, out_path
 
 
 def main() -> None:
+    """Train both MLPs, export ONNX models, verify parity and save evaluation outputs."""
     data_dir = PROJECT_ROOT / "data"
     models_dir = PROJECT_ROOT / "models"
     results_dir = PROJECT_ROOT / "output" / "results"

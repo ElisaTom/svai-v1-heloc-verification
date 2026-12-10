@@ -270,6 +270,7 @@ FEATURE_METADATA = {
 
 
 def download_heloc_dataset(output_path="data/heloc_dataset_v1.csv"):
+    """Download the FICO HELOC CSV from mirror URLs if not already cached locally."""
     if os.path.exists(output_path):
         print(f"Dataset already present at {output_path}")
         return output_path
@@ -294,6 +295,7 @@ def download_heloc_dataset(output_path="data/heloc_dataset_v1.csv"):
 
 
 def build_domain_metadata(feature_names):
+    """Group feature names and indices by domain category and mutability class."""
     groups = {}
     mutability_groups = {}
     for name in feature_names:
@@ -443,6 +445,7 @@ def load_and_preprocess_heloc(
     random_state=0,
     return_audit=False,
 ):
+    """Clean special bureau codes, split stratified 70/15/15 and min-max scale to [0, 1]^23."""
     df = pd.read_csv(csv_path)
     feature_names = [c for c in df.columns if c != "RiskPerformance"]
 
@@ -605,12 +608,14 @@ def load_and_preprocess_heloc(
 
 
 def unscale_to_original(x_normalized, scaler_params):
+    """Map normalized [0, 1] feature vectors back to the original bureau scale."""
     scale = np.array(scaler_params["scale_"])
     min_bias = np.array(scaler_params["min_"])
     return (x_normalized - min_bias) / scale
 
 
 def run_pipeline(data_dir="data"):
+    """Run the full download, preprocessing, scaling and tensor serialization pipeline."""
     os.makedirs(data_dir, exist_ok=True)
     csv_path = os.path.join(data_dir, "heloc_dataset_v1.csv")
     download_heloc_dataset(csv_path)

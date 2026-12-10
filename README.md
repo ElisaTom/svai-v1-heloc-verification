@@ -83,6 +83,14 @@ python scripts/run_relu_diagnostics.py --replot
 python scripts/run_verify_abcrown.py --recompute-radii
 ```
 
+## Compiling the report
+
+Compile the Typst source from `project/` so figure paths rooted at `/output/figures/` resolve correctly:
+
+```bash
+typst compile --root . report/report_v1_heloc.typ
+```
+
 ## Use of LLMs
 
 An AI coding assistant was used during development for code scaffolding, plotting, debugging and language editing. All experimental choices, verification runs, numerical checks and interpretations were designed, audited and verified by the author.
